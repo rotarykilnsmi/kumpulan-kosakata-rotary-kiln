@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kamus & Latihan Mandarin — Rotary Kiln (回转窑现场技术词汇)</title>
+
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- Firebase JS SDK Compat (App & Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            hanzi: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0d1b2e',
+              800: '#132640',
+            },
+            cyan: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+              950: '#083344',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    html.dark body {
+      background-color: #07111f;
+    }
+    .hanzi-font {
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Glow Cyan Industrial */
+    .cyan-glow {
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.25);
+    }
+    .cyan-glow-strong {
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.42);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .speaking-pulse {
+      position: relative;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.75) !important;
+      border-color: #22d3ee !important;
+    }
+    .speaking-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #22d3ee;
+      animation: pulseRing 1s infinite;
+      pointer-events: none;
+    }
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-[#f0f9ff] text-slate-900 dark:bg-[#07111f] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 pb-24 md:pb-10">
+
+  <!-- ELEMEN TUNGGAL HTML5 AUDIO UNTUK WEBVIEW & MOBILE BROWSER -->
+  <audio id="tts-audio" preload="none" referrerpolicy="no-referrer"></audio>
+
+  <!-- HEADER UTAMA -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0d1b2e]/95 backdrop-blur-md border-b border-cyan-200 dark:border-[#1e3a5f] shadow-sm">
+    <div class="max-w-6xl mx-auto px-2.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Brand / Judul -->
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-slate-950 font-black text-base sm:text-lg shadow-md shrink-0 hanzi-font">
+          窑
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+            <h1 class="font-extrabold text-[13px] sm:text-base md:text-lg tracking-tight whitespace-nowrap text-slate-900 dark:text-white">
+              Mandarin Kiln
+            </h1>
+            <span id="syncBadge" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="syncText">Lokal</span>
+            </span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-cyan-700 dark:text-cyan-400 font-medium truncate hanzi-font">
+            回转窑现场技术词汇 • <span id="headerProgressText">0/195 Hafal</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Kontrol Kanan: Kecepatan Suara, Dark/Light Mode, Admin PIN -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="btnSpeechRate" data-action="toggle-rate" title="Kecepatan Suara Mandarin (0.7x / 1.0x / 1.2x)"
+          class="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-cyan-50 dark:bg-[#132640] hover:bg-cyan-500/20 text-slate-700 dark:text-cyan-300 border border-cyan-200 dark:border-[#1e3a5f] transition">
+          🔊 <span id="speechRateLabel">1.0x</span>
+        </button>
+
+        <button id="btnThemeToggle" data-action="toggle-theme" title="Ganti Tema Gelap/Terang"
+          class="p-1.5 sm:p-2 rounded-xl bg-cyan-50 dark:bg-[#132640] hover:bg-cyan-500/20 text-slate-700 dark:text-amber-300 border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <button id="btnAdminOpen" data-action="open-admin-gate" title="Mode Admin"
+          class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-sm flex items-center gap-1 transition">
+          <span>🔒</span>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar Hafalan Global -->
+    <div class="w-full h-1 bg-cyan-100 dark:bg-slate-800">
+      <div id="globalProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <!-- Navigasi Tab Desktop -->
+    <nav id="desktopNav" class="hidden md:flex max-w-6xl mx-auto px-6 pt-2 gap-2">
+      <button data-action="switch-tab" data-tab="kamus" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>📖</span> Kamus & Lapangan
+      </button>
+      <button data-action="switch-tab" data-tab="flashcard" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🗂️</span> Flashcard
+      </button>
+      <button data-action="switch-tab" data-tab="kuis" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>⚡</span> Kuis Cepat
+      </button>
+      <button data-action="switch-tab" data-tab="pasangkan" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🧩</span> Cocokkan
+      </button>
+      <button data-action="switch-tab" data-tab="susun" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
+        <span>🧱</span> Susun
+      </button>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: KAMUS & LAPANGAN (POINT-TO-SHOW + INSTANT SEARCH)  -->
+    <!-- ========================================================= -->
+    <section id="tab-kamus" class="tab-section space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3 sm:p-4 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-3">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">🔍</span>
+          <input id="searchInput" type="text"
+            placeholder="Cari Hanzi (回转窑), Pinyin (ranshaoqi), atau arti (roller, oli)..."
+            class="w-full pl-10 pr-10 py-3 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 outline-none text-sm sm:text-base transition" />
+          <button id="clearSearchBtn" data-action="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400 p-1 font-bold">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filter Status Hafalan -->
+        <div id="statusPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-action="filter-status" data-status="all" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            Semua (<span id="countAll">195</span>)
+          </button>
+          <button data-action="filter-status" data-status="new" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            🆕 Baru (<span id="countNew">0</span>)
+          </button>
+          <button data-action="filter-status" data-status="review" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            🔥 Perlu Diulang (<span id="countReview">0</span>)
+          </button>
+          <button data-action="filter-status" data-status="mastered" class="status-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">
+            ✅ Sudah Hafal (<span id="countMastered">0</span>)
+          </button>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="categoryPillsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Info Hasil Pencarian -->
+      <div class="flex items-center justify-between px-1 gap-2">
+        <p id="kamusResultCount" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+          Menampilkan 195 kosakata
+        </p>
+        <button data-action="open-fullscreen-first" aria-label="Layar Penuh" title="Layar Penuh"
+          class="p-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center shrink-0 transition active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Grid Kartu Kosakata -->
+      <div id="kamusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+      <!-- Empty State -->
+      <div id="kamusEmpty" class="hidden text-center py-12 bg-white dark:bg-[#0d1b2e] rounded-2xl border border-cyan-200 dark:border-[#1e3a5f]">
+        <div class="text-4xl mb-2">🔎</div>
+        <h3 class="font-bold text-base">Kosakata tidak ditemukan</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Coba kata kunci lain atau ubah filter kategori/status.</p>
+        <button data-action="reset-filters" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">
+          Reset Semua Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: FLASHCARD (SPACED REPETITION + HIDE PINYIN/HANZI)  -->
+    <!-- ========================================================= -->
+    <section id="tab-flashcard" class="tab-section hidden space-y-4 max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Pilih Kategori</label>
+            <select id="fcCategorySelect" class="w-full px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none focus:border-cyan-400"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Filter Kartu</label>
+            <select id="fcFilterSelect" class="w-full px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none focus:border-cyan-400">
+              <option value="all">Semua Kartu</option>
+              <option value="unmastered">Hanya Belum Hafal</option>
+              <option value="review">Perlu Diulang (🔥)</option>
+              <option value="new">Kosakata Baru (🆕)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button id="btnHidePinyin" data-action="fc-toggle-opt" data-opt="hidePinyin" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🙈 Sembunyikan Pinyin
+          </button>
+          <button id="btnHideHanzi" data-action="fc-toggle-opt" data-opt="hideHanzi" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🙈 Sembunyikan Hanzi
+          </button>
+          <button id="btnAutoAudio" data-action="fc-toggle-opt" data-opt="autoAudio" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]">
+            🔊 Auto-Suara
+          </button>
+          <button data-action="fc-shuffle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition ml-auto">
+            🔀 Acak
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold px-1">
+        <span id="fcCounterText" class="text-cyan-600 dark:text-cyan-400">Kartu 1 / 195</span>
+        <span id="fcSessionStats" class="text-slate-500 dark:text-slate-400">Hafal Sesi Ini: 0</span>
+      </div>
+
+      <!-- Area Kartu 3D Flip -->
+      <div id="fcCardWrapper" data-action="fc-flip" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none">
+        <div id="fcCardInner" class="relative w-full h-full transform-style-3d">
+          <!-- SISI DEPAN KARTU -->
+          <div class="absolute inset-0 backface-hidden bg-white dark:bg-[#0d1b2e] rounded-3xl border-2 border-cyan-500/40 cyan-glow p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcFrontCategory" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                Area Rotary Kiln
+              </span>
+              <button data-action="fc-speak" class="w-11 h-11 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold flex items-center justify-center text-lg shadow-md transition">
+                🔊
+              </button>
+            </div>
+
+            <div class="text-center my-auto space-y-3">
+              <div id="fcFrontHanzi" class="text-5xl sm:text-6xl font-black tracking-wide text-slate-900 dark:text-white hanzi-font">
+                回转窑
+              </div>
+              <div id="fcFrontPinyin" class="text-xl sm:text-2xl font-semibold text-cyan-600 dark:text-cyan-400">
+                Huízhuǎn yáo
+              </div>
+              <p id="fcHiddenHint" class="hidden text-xs text-slate-400 italic">
+                (Mode Latihan Aktif — Dengarkan suara atau balik kartu untuk cek)
+              </p>
+            </div>
+
+            <div class="text-center text-xs font-medium text-slate-400 dark:text-slate-500">
+              Ketuk kartu untuk melihat arti Indonesia ↻
+            </div>
+          </div>
+
+          <!-- SISI BELAKANG KARTU -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-cyan-950 via-[#0d1b2e] to-[#07111f] text-white rounded-3xl border-2 border-cyan-400 cyan-glow-strong p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span id="fcBackCategory" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-cyan-300">
+                Area Rotary Kiln
+              </span>
+              <button data-action="fc-speak" class="w-11 h-11 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold flex items-center justify-center text-lg shadow-md transition">
+                🔊
+              </button>
+            </div>
+
+            <div class="text-center my-auto space-y-3">
+              <div id="fcBackMeaning" class="text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+                Rotary kiln
+              </div>
+              <div class="pt-2 border-t border-white/10">
+                <div id="fcBackHanzi" class="text-2xl sm:text-3xl font-bold text-cyan-300 hanzi-font">回转窑</div>
+                <div id="fcBackPinyin" class="text-sm sm:text-base text-slate-300">Huízhuǎn yáo</div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-cyan-300/80">
+              Nilai hafalanmu di tombol bawah 👇
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Evaluasi Diri -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button data-action="fc-rate-forget" class="py-3.5 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 border border-rose-500/40 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition active:scale-95">
+          <span>❌</span> Masih Lupa
+        </button>
+        <button data-action="fc-rate-master" class="py-3.5 px-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition active:scale-95">
+          <span>✅</span> Sudah Hafal
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: KUIS CEPAT (PILIHAN GANDA + AUDIO QUIZ)            -->
+    <!-- ========================================================= -->
+    <section id="tab-kuis" class="tab-section hidden max-w-2xl mx-auto space-y-4">
+      <!-- Layar Pengaturan Kuis -->
+      <div id="quizSetupCard" class="bg-white dark:bg-[#0d1b2e] rounded-3xl p-5 sm:p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">⚡</div>
+          <div>
+            <h2 class="font-extrabold text-lg">Kuis Cepat Kosakata</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Latihan refleks cepat sebelum shift lapangan</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">Mode Soal Kuis</label>
+            <div class="grid grid-cols-3 gap-2" id="quizDirectionGroup">
+              <button type="button" data-action="quiz-dir" data-dir="hanzi-to-id" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Hanzi → Arti
+              </button>
+              <button type="button" data-action="quiz-dir" data-dir="id-to-hanzi" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Arti → Hanzi
+              </button>
+              <button type="button" data-action="quiz-dir" data-dir="audio-to-hanzi" class="quiz-dir-btn p-3 rounded-xl border text-center text-xs font-bold transition">
+                Audio 🔊 → Hanzi
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Kategori Materi</label>
+              <select id="quizCategorySelect" class="w-full px-3 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Jumlah Soal</label>
+              <select id="quizCountSelect" class="w-full px-3 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-semibold outline-none">
+                <option value="10">10 Soal (Cepat)</option>
+                <option value="20">20 Soal (Standar)</option>
+                <option value="all">Semua Kosakata Kategori</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button data-action="quiz-start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-300 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-lg shadow-cyan-500/25 transition">
+          Mulai Kuis Sekarang 🚀
+        </button>
+      </div>
+
+      <!-- Layar Kuis Berjalan -->
+      <div id="quizPlayCard" class="hidden bg-white dark:bg-[#0d1b2e] rounded-3xl p-5 sm:p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <span id="quizProgressLabel" class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">Soal 1 / 10</span>
+          <div class="flex items-center gap-2">
+            <span id="quizStreakBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-500">🔥 3x Combo!</span>
+            <span id="quizScoreLabel" class="text-xs font-bold text-slate-500">Skor: 0</span>
+          </div>
+        </div>
+
+        <div class="bg-cyan-50/70 dark:bg-[#132640] rounded-2xl p-6 text-center space-y-2 border border-cyan-200 dark:border-[#1e3a5f]">
+          <div id="quizPromptHint" class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+            Pilih arti yang tepat
+          </div>
+          <div id="quizPromptMain" class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white hanzi-font py-2">
+            回转窑
+          </div>
+          <div id="quizPromptSub" class="text-sm font-medium text-slate-500 dark:text-slate-400">
+            Huízhuǎn yáo
+          </div>
+          <button id="quizSpeakBtn" data-action="quiz-speak" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-bold transition">
+            <span>🔊</span> Putar Suara
+          </button>
+        </div>
+
+        <div id="quizOptionsGrid" class="grid grid-cols-1 gap-2.5"></div>
+      </div>
+
+      <!-- Layar Hasil Kuis -->
+      <div id="quizResultCard" class="hidden bg-white dark:bg-[#0d1b2e] rounded-3xl p-6 border border-cyan-200 dark:border-[#1e3a5f] text-center space-y-4">
+        <div class="text-5xl">🏆</div>
+        <h2 class="text-2xl font-black">Kuis Selesai!</h2>
+        <div class="inline-block px-6 py-3 rounded-2xl bg-cyan-500/15 border border-cyan-500/30">
+          <div id="quizFinalScore" class="text-3xl font-black text-cyan-400">8 / 10</div>
+          <div id="quizFinalPercent" class="text-xs font-bold text-slate-500 dark:text-slate-400">Akurasi 80%</div>
+        </div>
+        <div id="quizWrongList" class="text-left space-y-2 max-h-60 overflow-y-auto pt-2"></div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="btnRetryWrong" data-action="quiz-retry-wrong" class="hidden flex-1 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">
+            🔁 Ulangi Soal Salah
+          </button>
+          <button data-action="quiz-reset" class="flex-1 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
+            Kuis Baru
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PASANGKAN KARTU (MATCHING GRID GAME)               -->
+    <!-- ========================================================= -->
+    <section id="tab-pasangkan" class="tab-section hidden max-w-3xl mx-auto space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] flex flex-wrap items-center justify-between gap-3">
+        <select id="matchCategorySelect" class="px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-bold outline-none"></select>
+
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold">
+          <span class="text-cyan-600 dark:text-cyan-400">⏱️ <span id="matchTimer">00:00</span></span>
+          <span class="text-slate-600 dark:text-slate-300">✅ <span id="matchSolvedCount">0</span>/6</span>
+          <button data-action="match-new" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">
+            Main Lagi
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+        Ketuk 1 kartu <strong>Hanzi</strong> dan 1 kartu <strong>Terjemahan</strong> yang cocok!
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div id="matchHanziCol" class="space-y-2.5"></div>
+        <div id="matchMeaningCol" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: SUSUN KATA (CHARACTER BUILDER ACTIVE RECALL)       -->
+    <!-- ========================================================= -->
+    <section id="tab-susun" class="tab-section hidden max-w-2xl mx-auto space-y-4">
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-2xl p-3.5 border border-cyan-200 dark:border-[#1e3a5f] flex items-center justify-between gap-2">
+        <select id="buildCategorySelect" class="px-3 py-2 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm font-bold outline-none max-w-[65%]"></select>
+        <div class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">
+          Benar: <span id="buildScoreText">0</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#0d1b2e] rounded-3xl p-6 border border-cyan-200 dark:border-[#1e3a5f] shadow-sm space-y-5 text-center">
+        <div class="flex items-center justify-between">
+          <span id="buildCatBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+            Kategori
+          </span>
+          <button data-action="build-speak" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-xs font-bold">
+            🔊 Petunjuk Suara
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-xs text-slate-400 uppercase font-bold">Susun Hanzi untuk istilah:</p>
+          <h3 id="buildTargetMeaning" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            Roller penyangga kiln
+          </h3>
+          <p id="buildPinyinHint" class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold"></p>
+        </div>
+
+        <div id="buildAnswerSlots" class="min-h-[68px] p-3 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] border-2 border-dashed border-cyan-500/40 flex items-center justify-center gap-2 flex-wrap">
+          <span class="text-xs text-slate-400">Ketuk karakter di bawah untuk menyusun...</span>
+        </div>
+
+        <div id="buildCharPool" class="flex items-center justify-center gap-2.5 flex-wrap pt-2"></div>
+
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button data-action="build-backspace" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">
+            ⌫ Hapus
+          </button>
+          <button data-action="build-clear" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">
+            ↺ Reset
+          </button>
+          <button data-action="build-next" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-bold">
+            Lewati ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- STICKY BOTTOM NAVIGATION (KHUSUS MOBILE & TABLET)         -->
+  <!-- ========================================================= -->
+  <nav id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0d1b2e]/95 backdrop-blur-md border-t border-cyan-200 dark:border-[#1e3a5f] px-1 py-1.5 grid grid-cols-5 gap-1">
+    <button data-action="switch-tab" data-tab="kamus" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">📖</span>
+      <span>Kamus</span>
+    </button>
+    <button data-action="switch-tab" data-tab="flashcard" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🗂️</span>
+      <span>Flashcard</span>
+    </button>
+    <button data-action="switch-tab" data-tab="kuis" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">⚡</span>
+      <span>Kuis</span>
+    </button>
+    <button data-action="switch-tab" data-tab="pasangkan" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🧩</span>
+      <span>Cocokkan</span>
+    </button>
+    <button data-action="switch-tab" data-tab="susun" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition">
+      <span class="text-lg leading-none mb-0.5">🧱</span>
+      <span>Susun</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- MODAL FULL-SCREEN "TUNJUK & DENGAR" (KOMUNIKASI LAPANGAN) -->
+  <!-- ========================================================= -->
+  <div id="fullScreenModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/98 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 text-white">
+    <div class="flex items-center justify-between max-w-3xl w-full mx-auto">
+      <span id="fsCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+        Area Rotary Kiln
+      </span>
+      <button data-action="fs-close" class="px-4 py-2 rounded-xl bg-[#132640] hover:bg-slate-800 text-sm font-bold text-slate-200 border border-[#1e3a5f]">
+        ✕ Tutup
+      </button>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto my-auto bg-gradient-to-b from-[#0d1b2e] to-cyan-950/60 border-2 border-cyan-400 rounded-3xl p-6 sm:p-10 text-center space-y-5 cyan-glow-strong">
+      <div id="fsHanzi" class="text-5xl sm:text-7xl font-black text-white hanzi-font leading-tight select-all">
+        回转窑
+      </div>
+
+      <div id="fsPinyin" class="text-2xl sm:text-4xl font-bold text-cyan-300">
+        Huízhuǎn yáo
+      </div>
+
+      <div class="h-px bg-cyan-500/30 w-2/3 mx-auto"></div>
+
+      <div id="fsMeaning" class="text-xl sm:text-3xl font-extrabold text-slate-100">
+        Rotary kiln
+      </div>
+
+      <div class="pt-2">
+        <button id="fsSpeakBtn" data-action="fs-speak" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-lg shadow-xl shadow-cyan-500/30 inline-flex items-center justify-center gap-3 transition active:scale-95">
+          <span class="text-2xl">🔊</span>
+          <span>Putar Suara Mandarin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto grid grid-cols-2 gap-3">
+      <button data-action="fs-prev" class="py-3.5 rounded-2xl bg-[#132640] hover:bg-slate-800 border border-[#1e3a5f] font-bold text-sm">
+        ⬅ Sebelumnya
+      </button>
+      <button data-action="fs-next" class="py-3.5 rounded-2xl bg-[#132640] hover:bg-slate-800 border border-[#1e3a5f] font-bold text-sm">
+        Berikutnya ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL ADMIN PIN & PANEL MANAJEMEN KOSAKATA                -->
+  <!-- ========================================================= -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0d1b2e] border border-cyan-200 dark:border-[#1e3a5f] rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mx-auto">🔒</div>
+        <h3 class="font-extrabold text-lg">Akses Admin</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Masukkan PIN untuk membuka panel pengaturan</p>
+      </div>
+
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+        class="w-full text-center text-lg tracking-widest font-black py-3 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] focus:border-cyan-400 outline-none" />
+
+      <div class="grid grid-cols-2 gap-2">
+        <button data-action="close-pin-modal" class="py-2.5 rounded-xl bg-slate-200 dark:bg-[#132640] font-bold text-xs">Batal</button>
+        <button data-action="verify-pin" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-[#07111f]/90 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto bg-white dark:bg-[#0d1b2e] border border-cyan-200 dark:border-[#1e3a5f] rounded-3xl p-5 sm:p-6 space-y-5 shadow-2xl my-4">
+      <div class="flex items-center justify-between border-b border-cyan-200 dark:border-[#1e3a5f] pb-3">
+        <div>
+          <h2 class="font-black text-lg text-cyan-600 dark:text-cyan-400">🛠️ Panel Admin Kosakata</h2>
+          <p class="text-xs text-slate-500">Tambah, edit, hapus kosakata & sinkronisasi Firestore</p>
+        </div>
+        <button data-action="close-admin-panel" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">✕ Tutup</button>
+      </div>
+
+      <!-- 3 Tab Panel Admin -->
+      <div class="grid grid-cols-3 gap-1.5 bg-cyan-50 dark:bg-[#132640] p-1.5 rounded-2xl">
+        <button type="button" data-action="admin-subtab" data-subtab="form" id="adminTabBtnForm"
+          class="py-2 px-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow-sm transition">
+          ➕ Tambah / Edit
+        </button>
+        <button type="button" data-action="admin-subtab" data-subtab="list" id="adminTabBtnList"
+          class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+          📋 Kelola Daftar
+        </button>
+        <button type="button" data-action="admin-subtab" data-subtab="cloud" id="adminTabBtnCloud"
+          class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+          ☁️ Cloud & Backup
+        </button>
+      </div>
+
+      <!-- TAB ADMIN 1: TAMBAH / EDIT KOSAKATA -->
+      <div id="adminSubTabForm" class="space-y-4">
+        <form id="vocabForm" class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-3">
+          <input type="hidden" id="editItemId" value="" />
+          <div class="flex items-center justify-between">
+            <h3 id="formModeTitle" class="font-extrabold text-sm">➕ Tambah Kosakata Baru</h3>
+            <button type="button" id="btnCancelEdit" data-action="admin-cancel-edit" class="hidden text-xs text-rose-400 font-bold">Batal Edit</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Hanzi (Mandarin) *</label>
+              <input id="inputHanzi" type="text" required placeholder="Contoh: 润滑油"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm hanzi-font outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Pinyin (dengan nada) *</label>
+              <input id="inputPinyin" type="text" required placeholder="Contoh: Rùnhuá yóu"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Arti Indonesia *</label>
+              <input id="inputMeaning" type="text" required placeholder="Contoh: Oli pelumas"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold mb-1">Kategori Area *</label>
+              <select id="inputCategory" required
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-sm outline-none focus:border-cyan-400"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm shadow-md transition">
+            💾 Simpan Kosakata
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB ADMIN 2: KELOLA DAFTAR KOSAKATA -->
+      <div id="adminSubTabList" class="hidden space-y-3">
+        <input id="adminSearchInput" type="text" placeholder="Cari kosakata untuk diedit / dihapus..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] text-xs outline-none focus:border-cyan-400" />
+        <div id="adminVocabList" class="max-h-80 overflow-y-auto divide-y divide-cyan-200 dark:divide-[#1e3a5f] border border-cyan-200 dark:border-[#1e3a5f] rounded-2xl"></div>
+      </div>
+
+      <!-- TAB ADMIN 3: CLOUD & BACKUP -->
+      <div id="adminSubTabCloud" class="hidden space-y-4">
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-sm text-cyan-600 dark:text-cyan-400">☁️ Koneksi Firebase Firestore</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Sinkronisasi real-time ke seluruh perangkat rekan kerja</p>
+            </div>
+            <span id="adminCloudStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              ● Lokal
+            </span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Tempel Konfigurasi Firebase (`firebaseConfig`)</label>
+            <textarea id="firebaseConfigInput" rows="5"
+              placeholder='Tempel objek JSON atau const firebaseConfig = { apiKey: "...", projectId: "...", ... };'
+              class="w-full p-3 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-xs font-mono outline-none focus:border-cyan-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" data-action="admin-save-firebase"
+              class="py-2.5 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-sm transition">
+              🔗 Hubungkan Firestore
+            </button>
+            <button type="button" data-action="admin-reset-firebase"
+              class="py-2.5 px-3 rounded-xl bg-slate-200 dark:bg-[#07111f] hover:bg-rose-500/20 text-slate-700 dark:text-rose-300 border border-cyan-200 dark:border-[#1e3a5f] font-bold text-xs transition">
+              🔌 Putuskan Koneksi Cloud
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-cyan-200 dark:border-[#1e3a5f]">
+            <button type="button" id="btnUploadBatchFirestore" data-action="admin-upload-batch"
+              class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+              <span>⬆️</span>
+              <span>Upload 195 Kosakata Awal ke Firestore</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keamanan PIN Admin -->
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-2.5">
+          <h3 class="font-extrabold text-sm">🔐 Ubah PIN Admin</h3>
+          <div class="flex items-center gap-2">
+            <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN baru (min. 4 angka)"
+              class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#07111f] border border-cyan-200 dark:border-[#1e3a5f] text-xs outline-none focus:border-cyan-400" />
+            <button type="button" data-action="admin-change-pin"
+              class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-extrabold transition">
+              Simpan PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Export / Import & Reset Data Lokal -->
+        <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-2.5">
+          <h3 class="font-extrabold text-sm">📦 Backup & Pemulihan Data</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="admin-export-json" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
+              📥 Export JSON
+            </button>
+            <button type="button" data-action="admin-import-json-btn" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">
+              📤 Import JSON
+            </button>
+            <input type="file" id="importJsonFileInput" accept=".json,application/json" class="hidden" />
+            <button type="button" data-action="admin-export-csv" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              📥 Export CSV
+            </button>
+            <button type="button" data-action="admin-reset-default" class="px-3.5 py-2 rounded-xl bg-rose-600/85 hover:bg-rose-600 text-white text-xs font-bold">
+              ↺ Reset Bawaan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION SCRIPT (STANDARD SYNCHRONOUS UMD COMPAT)      -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 0. KONFIGURASI DEFAULT FIREBASE FIRESTORE & ADMIN PIN
+    // =========================================================================
+    const DEFAULT_FIREBASE_CONFIG = null;
+    const DEFAULT_ADMIN_PIN = '1234';
+    const FIRESTORE_COLLECTION = 'rotary_kiln_vocab';
+
+    // =========================================================================
+    // 1. DATASET AWAL LENGKAP: 195 KOSAKATA UNIK ROTARY KILN (8 KATEGORI)
+    // =========================================================================
+    const RAW_DATASET_LINES = `
+1|Area Rotary Kiln|回转窑|Huízhuǎn yáo|Rotary kiln
+2|Area Rotary Kiln|燃烧器|Ránshāoqì|Burner
+3|Area Rotary Kiln|托轮|Tuōlún|Roller penyangga kiln
+4|Area Rotary Kiln|管道|Guǎndào|Pipa
+5|Area Rotary Kiln|轮带|Lúndài|Cincin penyangga kiln (Tyre)
+6|Area Rotary Kiln|窑头罩|Yáo tóu zhào|Penutup kepala kiln
+7|Area Rotary Kiln|窑头|Yáotóu|Kepala kiln
+8|Area Rotary Kiln|窑尾|Yáowěi|Ekor kiln
+9|Area Rotary Kiln|窑体|Yáotǐ|Badan kiln
+10|Area Rotary Kiln|挡轮|Dǎnglún|Roller penahan
+11|Area Rotary Kiln|齿轮|Chǐlún|Gear / Roda gigi
+12|Area Rotary Kiln|阀门|Fámén|Katup
+13|Area Rotary Kiln|防爆阀|Fángbào fá|Katup tahan ledakan
+14|Area Rotary Kiln|气动阀|Qìdòng fá|Katup pneumatik
+15|Area Rotary Kiln|蝶阀|Diéfá|Katup kupu-kupu
+16|Area Rotary Kiln|盲板|Máng bǎn|Blind plate
+17|Area Rotary Kiln|火焰|Huǒyàn|Nyala api
+18|Area Rotary Kiln|火把|Huǒbǎ|Obor
+19|Area Rotary Kiln|护板风机|Hùbǎn fēngjī|Blower nosering
+20|Area Rotary Kiln|主电机|Zhǔ diànjī|Motor utama
+21|Area Rotary Kiln|从电机|Cóng diànjī|Motor sekunder
+22|Area Rotary Kiln|辅转电机|Fǔzhuǎn diànjī|Motor cadangan
+23|Area Rotary Kiln|联轴器|Liánzhóuqì|Kopling motor
+24|Area Rotary Kiln|转动电机|Zhuàndòng diànjī|Motor penggerak
+25|Area Rotary Kiln|减速机|Jiǎnsùjī|Gearbox
+26|Area Rotary Kiln|机罩盖|Jī zhào gài|Cover mesin / Tutup pelindung mesin
+27|Area Rotary Kiln|机架|Jī jià|Rangka mesin
+28|Area Rotary Kiln|散热扇|Sànrè shàn|Kipas pembuangan panas
+29|Area Rotary Kiln|冷却扇|Lěngquè shàn|Kipas pendingin
+30|Area Rotary Kiln|风机站|Fēngjī zhàn|Stasiun blower angin
+31|Area Rotary Kiln|平台|Píngtái|Platform
+32|Area Rotary Kiln|仓|Cāng|Bin
+33|Area Rotary Kiln|煤粉|Méifěn|Batubara
+34|Area Rotary Kiln|煤耗|Méihào|Pemakaian batubara
+35|Area Rotary Kiln|气体|Qìtǐ|Gas
+36|Area Rotary Kiln|煤气|Méiqì|Gas batubara
+37|Area Rotary Kiln|氢气|Qīngqì|Hidrogen
+38|Area Rotary Kiln|氧气|Yǎngqì|Oksigen
+39|Area Rotary Kiln|氩气|Yàqì|Argon
+40|Area Rotary Kiln|氮气|Dànqì|Nitrogen
+41|Area Rotary Kiln|汽油|Qìyóu|Bensin/Gasoline
+42|Area Rotary Kiln|二氧化碳|èryǎnghuàtàn|Karbondioksida (CO2)
+43|Area Rotary Kiln|柴油|Chái yóu|Solar
+44|Area Rotary Kiln|油|Yóu|Oli / Minyak
+45|Area Rotary Kiln|窑皮|Yáopí|Chunk
+46|Area Rotary Kiln|循环水|Xúnhuán shuǐ|Air sirkulasi
+47|Area Rotary Kiln|轴流|Zhóuliú|Aliran aksial
+48|Area Rotary Kiln|旋流|Xuánliú|Aliran radial
+49|Area Rotary Kiln|送煤|Sòngméi|Pemasok batubara
+50|Area Rotary Kiln|送风|Sòngfēng|Pemasok udara (Angin bersih)
+51|Area Rotary Kiln|尾排|Wěipái|Gas buang kiln (ESP)
+52|Area Rotary Kiln|速度|Sùdù|Kecepatan
+53|Area Rotary Kiln|窑速|Yáosù|Kecepatan putaran kiln
+54|Area Rotary Kiln|中间仓|Zhōngjiān cāng|Bin penampungan sementara (bin kalsain)
+55|Area Rotary Kiln|卸料车|Xièliào xiǎochē|Transfer car
+56|Area Rotary Kiln|行车|Hángchē|Hoist crane
+57|Area Rotary Kiln|六角扳手|Liùjiǎo bānshǒu|Kunci L
+58|Area Rotary Kiln|尖嘴钳|Jiānzuǐ qián|Tang lancip
+59|Area Rotary Kiln|钢丝钳|Gāngsī qián|Tang kombinasi
+60|Area Rotary Kiln|平板锉|Píngbǎn cuò|Kikir pipih
+61|Area Rotary Kiln|钉子|Dīngzi|Paku
+62|Area Rotary Kiln|斧头|Fǔtou|Kapak
+63|Area Rotary Kiln|手锤|Shǒuchuí|Palu
+64|Area Rotary Kiln|铁锹|Tiěqiāo|Skop besi
+65|Area Rotary Kiln|油桶|Yóutǒng|Drum oli
+66|Area Rotary Kiln|剪刀|Jiǎndāo|Gunting
+67|Area Rotary Kiln|钥匙|Yàoshi|Kunci
+68|Area Rotary Kiln|活动扳手|Huódòng bānshǒu|Kunci inggris
+69|Area Rotary Kiln|开口扳手|Kāikǒu bānshǒu|Kunci pas
+70|Area Rotary Kiln|卷尺|Juǎnchǐ|Meteran gulung
+71|Area Rotary Kiln|计算机|Jìsuànjī|Kalkulator
+72|Area Rotary Kiln|插头|Chātóu|Steker / Kepala colokan
+73|Area Rotary Kiln|防护面罩|Fánghù miànzhào|Faceshield
+74|Area Rotary Kiln|取样铲|Qǔyàng chǎn|Sekop pengambil sampel
+75|Area Rotary Kiln|耀皮够|Yáopí gōu|Penarik chunk
+76|Area Rotary Kiln|对讲机|Duìjiǎngjī|HT
+77|Area Rotary Kiln|手电灯|Shǒudiàntǒng|Senter
+78|Area Rotary Kiln|螺丝刀|Luósīdāo|Obeng
+79|Area Rotary Kiln|铁丝|Tiěsī|Kawat besi
+80|Area Rotary Kiln|钻头|Zuàntóu|Mata bor
+81|Area Rotary Kiln|石棉布|Shímián bù|Kain asbes
+82|Area Rotary Kiln|震动棒|Zhèndòng bàng|Vibrator
+83|Area Rotary Kiln|震动电机|Zhèndòng diànjī|Motor vibrator
+84|Area Rotary Kiln|风镐|Fēnggǎo|Breaker
+85|Area Rotary Kiln|风镐接头|Fēnggǎo jiētóu|Sambungan breaker
+86|Area Rotary Kiln|泵|Bèng|Pompa
+87|Area Rotary Kiln|灭火器|Mièhuǒqì|APAR
+88|Area Rotary Kiln|煤气报警仪|Méiqìbàojǐngyí|Alarm detektor gas
+89|Area Rotary Kiln|消防沙|Xiāofáng shā|Pasir pemadam
+90|Area Rotary Kiln|消防栓|Xiāofáng shuān|Hydrant
+91|Area Rotary Kiln|黄油|Huángyóu|Grease
+92|Area Rotary Kiln|给料机|Gěi liào jī|Feeder / Mesin pengumpan material
+93|Area Rotary Kiln|燃烧室|Ránshāo shì|Chamber (Ruang pembakaran)
+94|Area Rotary Kiln|三角带|Sānjiǎo dài|V-belt / Sabuk segitiga
+95|Area Rotary Kiln|密封圈|Mìfēng quān|Ring seal
+96|Area Konveyor Kiln|皮带|Pídài|Konveyor
+97|Area Konveyor Kiln|托辊|Tuōgǔn|Roller
+98|Area Konveyor Kiln|皮带输送机|Pídài shūsòngjī|Belt konveyor
+99|Area Konveyor Kiln|还原剂|Huányuánjì|Bahan reduktor
+100|Area Konveyor Kiln|兰炭|Lántàn|Kokas
+101|Area Konveyor Kiln|石英砂|Shíyīngshā|Pasir kuarsa
+102|Area Konveyor Kiln|滚筒|Gǔntǒng|Pulley
+103|Area Konveyor Kiln|逆止器|Nìzhǐqì|Backstop
+104|Area Konveyor Kiln|刮料器|Guāliàoqì|Scraper
+105|Area Konveyor Kiln|挡料板|Dǎngliào bǎn|Plat penahan material
+106|Area Konveyor Kiln|挡尘板|Dǎngchén bǎn|Plat penahan debu
+107|Area Konveyor Kiln|下料口|Xiàliào kǒu|Lubang ore
+108|Area Konveyor Kiln|溜槽|Liūcáo|Chute
+109|Area Konveyor Kiln|破碎机|pòsuìjī|Crusher
+110|Area Control Room Kiln|中控|Zhōngkòng|Ruang kontrol
+111|Area Control Room Kiln|信号|Xìnhào|Sinyal
+112|Area Control Room Kiln|立磨|Lìmó|Grinding
+113|Area Control Room Kiln|干燥窑|Gānzàoyáo|Dryer
+114|Area Control Room Kiln|电炉|Diànlú|Electric Furnace
+115|Area Control Room Kiln|电收尘|Diànshōuchén|ESP
+116|Pemeriksaan dan pemeliharaan|点检|Diǎnjiǎn|Pemeriksaan rutin
+117|Pemeriksaan dan pemeliharaan|巡检|Xúnjiǎn|Inspeksi keliling
+118|Pemeriksaan dan pemeliharaan|检查|Jiǎnchá|Memeriksa
+119|Pemeriksaan dan pemeliharaan|维修|Wéixiū|Perbaikan
+120|Pemeriksaan dan pemeliharaan|维护|Wéihù|Pemeliharaan
+121|Pemeriksaan dan pemeliharaan|保养|Bǎoyǎng|Perawatan
+122|Pemeriksaan dan pemeliharaan|更换|Gēnghuàn|Mengganti
+123|Pemeriksaan dan pemeliharaan|焊接|Hànjiē|Pengelasan
+124|Pemeriksaan dan pemeliharaan|清理|Qīnglǐ|Membersihkan
+125|Pemeriksaan dan pemeliharaan|紧固|Jǐngù|Mengencangkan
+126|Pemeriksaan dan pemeliharaan|调整|Tiáozhěng|Menyetel
+127|Pemeriksaan dan pemeliharaan|润滑|Rùnhuá|Melumasi
+128|Pemeriksaan dan pemeliharaan|磨损|Mósǔn|Keausan
+129|Pemeriksaan dan pemeliharaan|松动|Sōngdòng|Kendor
+130|Pemeriksaan dan pemeliharaan|破损|Pòsǔn|Rusak
+131|Pemeriksaan dan pemeliharaan|堵塞|Dǔsè|Tersumbat
+132|Pemeriksaan dan pemeliharaan|漏气|Lòuqì|Kebocoran gas/udara
+133|Pemeriksaan dan pemeliharaan|冒烟|Màoyān|Mengeluarkan asap
+134|Pemeriksaan dan pemeliharaan|异响|Yìxiǎng|Suara tidak normal
+135|Pemeriksaan dan pemeliharaan|记录|Jìlù|Mencatat
+136|Pemeriksaan dan pemeliharaan|负责人|Fùzérén|Penanggung jawab
+137|Pengukuran dan parameter operasional|温度|Wēndù|Suhu
+138|Pengukuran dan parameter operasional|压力|Yālì|Tekanan
+139|Pengukuran dan parameter operasional|转速|Zhuǎnsù|Kecepatan putaran
+140|Pengukuran dan parameter operasional|电流|Diànliú|Arus listrik
+141|Pengukuran dan parameter operasional|电压|Diànyā|Tegangan listrik
+142|Pengukuran dan parameter operasional|频率|Pínlǜ|Frekuensi
+143|Pengukuran dan parameter operasional|流量|Liúliàng|Debit / aliran
+144|Pengukuran dan parameter operasional|温度计|Wēndùjì|Termometer
+145|Pengukuran dan parameter operasional|测温枪|Cèwēn qiāng|Termometer inframerah
+146|Pengukuran dan parameter operasional|CO分析仪|CO fēnxīyí|Alat analisis CO
+147|Pengukuran dan parameter operasional|氧气含量|Yǎngqì hánliàng|Kandungan oksigen
+148|Pengukuran dan parameter operasional|一氧化碳|Yīyǎnghuàtàn|Karbon monoksida
+149|Pengukuran dan parameter operasional|报警器|Bàojǐngqì|Alarm
+150|Pengukuran dan parameter operasional|跳停|Tiàotíng|Trip / berhenti otomatis
+151|Pengukuran dan parameter operasional|故障|Gùzhàng|Gangguan / kerusakan
+152|Pengukuran dan parameter operasional|异常|Yìcháng|Tidak normal / abnormal
+153|Material dan produk|镍矿|Nièkuàng|Bijih nikel
+154|Material dan produk|矿石|Kuàngshí|Bijih / ore
+155|Material dan produk|矿料|Kuàngliào|Material bijih
+156|Material dan produk|焙砂|Bèishā|Kalsin
+157|Material dan produk|熟料|Shúliào|Material hasil pembakaran / clinker
+158|Material dan produk|炉渣|Lúzhā|Terak
+159|Material dan produk|铁水|Tiěshuǐ|Besi cair
+160|Material dan produk|镁砂|Měishā|Magnesia
+161|Material dan produk|耐火材料|Nàihuǒ cáiliào|Material tahan api
+162|Material dan produk|浇注料|Jiāozhùliào|Material castable
+163|Material dan produk|粉尘|Fěnchén|Debu
+164|Material dan produk|废油|Fèiyóu|Oli bekas
+165|Material dan produk|废滤芯|Fèi lǜxīn|Filter bekas
+166|Sistem oli dan pelumasan|润滑油|Rùnhuá yóu|Oli pelumas
+167|Sistem oli dan pelumasan|润滑系统|Rùnhuá xìtǒng|Sistem pelumasan
+168|Sistem oli dan pelumasan|稀油站|Xīyóu zhàn|Stasiun oli encer
+169|Sistem oli dan pelumasan|油站|Yóuzhàn|Stasiun oli
+170|Sistem oli dan pelumasan|油泵|Yóubèng|Pompa oli
+171|Sistem oli dan pelumasan|水泵|Shuǐbèng|Pompa air
+172|Sistem oli dan pelumasan|油箱|Yóuxiāng|Tangki oli
+173|Sistem oli dan pelumasan|油管|Yóuguǎn|Pipa oli
+174|Sistem oli dan pelumasan|油位|Yóuwèi|Level oli
+175|Sistem oli dan pelumasan|油压|Yóuyā|Tekanan oli
+176|Sistem oli dan pelumasan|油温|Yóuwēn|Suhu oli
+177|Sistem oli dan pelumasan|漏油|Lòuyóu|Kebocoran oli
+178|Sistem oli dan pelumasan|换油|Huànyóu|Penggantian oli
+179|Sistem oli dan pelumasan|加油|Jiāyóu|Menambahkan oli / mengisi bahan bakar sesuai konteks
+180|Sistem oli dan pelumasan|轴承|Zhóuchéng|Bearing
+181|Sistem oli dan pelumasan|轴承座|Zhóuchéng zuò|Rumah bearing
+182|Sistem blower angin|风机|Fēngjī|Blower / kipas industri
+183|Sistem blower angin|罗茨风机|Luócí fēngjī|Roots blower
+184|Sistem blower angin|罗茨风机站|Luócí fēngjī zhàn|Stasiun Roots blower
+185|Sistem blower angin|轴流风机|Zhóuliú fēngjī|Blower aksial
+186|Sistem blower angin|旋流风机|Xuánliú fēngjī|Blower pusaran
+187|Sistem blower angin|送煤风机|Sòngméi fēngjī|Blower pemasok batu bara
+188|Sistem blower angin|送风风机|Sòngfēng fēngjī|Blower pemasok udara
+189|Sistem blower angin|尾排风机|Wěipái fēngjī|Exhaust fan bagian belakang kiln
+190|Sistem blower angin|空压机|Kōngyājī|Kompresor udara
+191|Sistem blower angin|压缩空气|Yāsuō kōngqì|Udara bertekanan
+192|Sistem blower angin|风管|Fēngguǎn|Pipa udara
+193|Sistem blower angin|橡胶风管|Xiàngjiāo fēngguǎn|Selang udara karet
+194|Sistem blower angin|风压|Fēngyā|Tekanan udara
+195|Sistem blower angin|风量|Fēngliàng|Volume aliran udara
+`.trim();
+
+    const DEFAULT_CATEGORIES = [
+      "Area Rotary Kiln",
+      "Area Konveyor Kiln",
+      "Area Control Room Kiln",
+      "Pemeriksaan dan pemeliharaan",
+      "Pengukuran dan parameter operasional",
+      "Material dan produk",
+      "Sistem oli dan pelumasan",
+      "Sistem blower angin"
+    ];
+
+    const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+
+    // Keys LocalStorage
+    const LS_VOCAB_KEY = 'rk_vocab_data_v5';
+    const LS_PROGRESS_KEY = 'rk_mastered_v5';
+    const LS_ADMIN_PIN_KEY = 'rk_admin_pin_v1';
+    const LS_SETTINGS_KEY = 'rk_settings_v5';
+    const LS_FIREBASE_CONFIG_KEY = 'rk_firebase_config_v1';
+
+    // State Global Aplikasi
+    let vocabList = [];
+    let filteredVocab = [];
+    let userProgress = {}; // { [id]: 'mastered' | 'review' }
+    let appSettings = {
+      theme: 'dark',
+      speechRate: 1.0,
+      activeTab: 'kamus',
+      selectedCategory: 'ALL',
+      statusFilter: 'all'
+    };
+
+    // State Audio Engine
+    let activeAudioSessionId = 0;
+    let activeSpeakerBtn = null;
+    let fallbackTimeoutTimer = null;
+
+    // State Fullscreen Modal
+    let currentFsId = null;
+
+    // State Flashcard
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcSessionMastered = 0;
+    let fcOptions = {
+      hidePinyin: false,
+      hideHanzi: false,
+      autoAudio: false
+    };
+
+    // State Kuis
+    let quizDirection = 'hanzi-to-id';
+    let quizQuestions = [];
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizWrongItems = [];
+    let quizLocked = false;
+
+    // State Pasangkan (Matching)
+    let matchSelectedHanzi = null;
+    let matchSelectedMeaning = null;
+    let matchSolved = 0;
+    let matchInterval = null;
+    let matchSeconds = 0;
+
+    // State Susun Kata (Builder)
+    let buildCurrentItem = null;
+    let buildPool = [];
+    let buildSelectedIndices = [];
+    let buildScore = 0;
+
+    // Firebase Firestore Compat State
+    let firestoreDb = null;
+    let firestoreUnsubscribe = null;
+
+    // =========================================================================
+    // 2. HELPER KEAMANAN HTML, PENCARIAN & TOAST
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isItemNew(item) {
+      if (!item || !item.createdAt) return false;
+      return (Date.now() - Number(item.createdAt)) <= SEVEN_DAYS_MS;
+    }
+
+    function normalizePinyin(str) {
+      if (!str) return '';
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ü/g, 'u')
+        .replace(/Ü/g, 'U')
+        .toLowerCase()
+        .replace(/\s+/g, '');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-[#0d1b2e] text-cyan-300 border-cyan-500/50',
+        success: 'bg-cyan-950 text-cyan-200 border-cyan-400',
+        error: 'bg-rose-950 text-rose-200 border-rose-500'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // =========================================================================
+    // 3. MULTI-TIER MANDARIN AUDIO ENGINE (WEBVIEW & DESKTOP COMPATIBLE)
+    // =========================================================================
+    function normalizeSpeechText(text) {
+      if (!text) return '';
+      let clean = String(text).trim();
+      if (clean === '耀皮够') {
+        clean = '窑皮钩';
+      }
+      // Pisahkan huruf Latin / angka dengan karakter Hanzi agar pelafalan jelas
+      clean = clean
+        .replace(/([A-Za-z0-9]+)([\u4e00-\u9fa5])/g, '$1 $2')
+        .replace(/([\u4e00-\u9fa5])([A-Za-z0-9]+)/g, '$1 $2')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return clean;
+    }
+
+    function getAudioEndpoints(text) {
+      const q = encodeURIComponent(text);
+      return [
+        `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${q}`,
+        `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=zh-CN&client=gtx&q=${q}`,
+        `https://dict.youdao.com/dictvoice?audio=${q}&type=2`,
+        `https://fanyi.baidu.com/gettts?lan=zh&text=${q}&spd=4&source=web`
+      ];
+    }
+
+    function clearSpeakerPulse() {
+      if (activeSpeakerBtn) {
+        activeSpeakerBtn.classList.remove('speaking-pulse');
+        activeSpeakerBtn = null;
+      }
+    }
+
+    function stopCurrentAudio() {
+      activeAudioSessionId++;
+      if (fallbackTimeoutTimer) {
+        clearTimeout(fallbackTimeoutTimer);
+        fallbackTimeoutTimer = null;
+      }
+      const audioEl = document.getElementById('tts-audio');
+      if (audioEl) {
+        try {
+          audioEl.onloadedmetadata = null;
+          audioEl.onended = null;
+          audioEl.onerror = null;
+          audioEl.pause();
+          audioEl.removeAttribute('src');
+          audioEl.load();
+        } catch (e) {}
+      }
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      clearSpeakerPulse();
+    }
+
+    function playSingleSegment(segmentText, sessionId, speed) {
+      return new Promise((resolve) => {
+        if (sessionId !== activeAudioSessionId) {
+          resolve(false);
+          return;
+        }
+        const audioEl = document.getElementById('tts-audio');
+        if (!audioEl) {
+          resolve(false);
+          return;
+        }
+
+        const endpoints = getAudioEndpoints(segmentText);
+        let epIdx = 0;
+
+        const tryNextEndpoint = () => {
+          if (sessionId !== activeAudioSessionId) {
+            resolve(false);
+            return;
+          }
+          if (epIdx >= endpoints.length) {
+            resolve(false);
+            return;
+          }
+
+          const url = endpoints[epIdx++];
+          let settled = false;
+
+          const cleanup = () => {
+            if (fallbackTimeoutTimer) {
+              clearTimeout(fallbackTimeoutTimer);
+              fallbackTimeoutTimer = null;
+            }
+            audioEl.onloadedmetadata = null;
+            audioEl.onended = null;
+            audioEl.onerror = null;
+          };
+
+          const failAndNext = () => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            tryNextEndpoint();
+          };
+
+          fallbackTimeoutTimer = setTimeout(failAndNext, 2500);
+
+          audioEl.onloadedmetadata = () => {
+            if (sessionId !== activeAudioSessionId) return;
+            if (audioEl.duration && !isNaN(audioEl.duration) && audioEl.duration <= 0.12) {
+              failAndNext();
+            }
+          };
+
+          audioEl.onended = () => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(true);
+          };
+
+          audioEl.onerror = failAndNext;
+
+          try {
+            audioEl.referrerPolicy = 'no-referrer';
+            audioEl.playbackRate = speed;
+            audioEl.src = url;
+            const playPromise = audioEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(failAndNext);
+            }
+          } catch (e) {
+            failAndNext();
+          }
+        };
+
+        tryNextEndpoint();
+      });
+    }
+
+    function speakOfflineFallback(cleanText, speed) {
+      return new Promise((resolve) => {
+        try {
+          if (!('speechSynthesis' in window)) {
+            resolve(false);
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'zh-CN';
+          utter.rate = speed;
+          const voices = window.speechSynthesis.getVoices();
+          const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+          if (zhVoice) utter.voice = zhVoice;
+          utter.onend = () => resolve(true);
+          utter.onerror = () => resolve(false);
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function speakMandarin(hanzi, btnEl) {
+      const clean = normalizeSpeechText(hanzi);
+      if (!clean) return;
+
+      stopCurrentAudio();
+      const sessionId = activeAudioSessionId;
+      const speed = Number(appSettings.speechRate) || 1.0;
+
+      if (btnEl) {
+        activeSpeakerBtn = btnEl;
+        btnEl.classList.add('speaking-pulse');
+      }
+
+      try {
+        // 1. Coba putar frasa utuh
+        const fullOk = await playSingleSegment(clean, sessionId, speed);
+        if (fullOk || sessionId !== activeAudioSessionId) {
+          if (sessionId === activeAudioSessionId) clearSpeakerPulse();
+          return;
+        }
+
+        // 2. Jika frasa panjang (>= 3 karakter) gagal di semua endpoint, pecah per 2 karakter
+        const compactChars = clean.replace(/\s+/g, '');
+        if (compactChars.length >= 3) {
+          const chunks = [];
+          for (let i = 0; i < compactChars.length; i += 2) {
+            chunks.push(compactChars.slice(i, i + 2));
+          }
+          let chunkSuccessCount = 0;
+          for (const chunk of chunks) {
+            if (sessionId !== activeAudioSessionId) return;
+            const ok = await playSingleSegment(chunk, sessionId, speed);
+            if (ok) chunkSuccessCount++;
+          }
+          if (chunkSuccessCount > 0) {
+            if (sessionId === activeAudioSessionId) clearSpeakerPulse();
+            return;
+          }
+        }
+
+        // 3. Cadangan terakhir offline Web Speech API
+        if (sessionId === activeAudioSessionId) {
+          await speakOfflineFallback(clean, speed);
+        }
+      } finally {
+        if (sessionId === activeAudioSessionId) {
+          clearSpeakerPulse();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. PARSING DATASET & PENYIMPANAN LOCALSTORAGE + FIREBASE FIRESTORE
+    // =========================================================================
+    function buildInitialVocabObjects() {
+      return RAW_DATASET_LINES.split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map((line, index) => {
+          const parts = line.split('|');
+          const orderNum = parseInt(parts[0], 10) || (index + 1);
+          return {
+            id: `init_${String(orderNum).padStart(3, '0')}`,
+            category: (parts[1] || 'Area Rotary Kiln').trim(),
+            hanzi: (parts[2] || '').trim(),
+            pinyin: (parts[3] || '').trim(),
+            meaning: (parts[4] || '').trim(),
+            createdAt: null,
+            order: orderNum
+          };
+        });
+    }
+
+    function loadLocalState() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY));
+        if (savedSettings && typeof savedSettings === 'object') {
+          appSettings = { ...appSettings, ...savedSettings };
+        }
+      } catch (e) {}
+
+      try {
+        const savedProgress = JSON.parse(localStorage.getItem(LS_PROGRESS_KEY));
+        if (savedProgress && typeof savedProgress === 'object') {
+          userProgress = savedProgress;
+        }
+      } catch (e) {}
+
+      try {
+        const savedVocab = JSON.parse(localStorage.getItem(LS_VOCAB_KEY));
+        if (Array.isArray(savedVocab) && savedVocab.length > 0) {
+          vocabList = savedVocab;
+        } else {
+          vocabList = buildInitialVocabObjects();
+          localStorage.setItem(LS_VOCAB_KEY, JSON.stringify(vocabList));
+        }
+      } catch (err) {
+        vocabList = buildInitialVocabObjects();
+      }
+    }
+
+    function saveLocalVocab() {
+      try {
+        localStorage.setItem(LS_VOCAB_KEY, JSON.stringify(vocabList));
+      } catch (e) {}
+    }
+
+    function saveLocalProgress() {
+      try {
+        localStorage.setItem(LS_PROGRESS_KEY, JSON.stringify(userProgress));
+      } catch (e) {}
+      updateGlobalProgressUI();
+    }
+
+    function saveLocalSettings() {
+      try {
+        localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(appSettings));
+      } catch (e) {}
+    }
+
+    function updateSyncStatusUI(connected, labelText) {
+      const badge = document.getElementById('syncBadge');
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+      const adminPill = document.getElementById('adminCloudStatusPill');
+
+      if (connected) {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 shrink-0';
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        if (text) text.textContent = labelText || 'Cloud Sync';
+        if (adminPill) {
+          adminPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+          adminPill.textContent = `● ${labelText || 'Cloud Sync'}`;
+        }
+      } else {
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0';
+        }
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        if (text) text.textContent = labelText || 'Lokal';
+        if (adminPill) {
+          adminPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
+          adminPill.textContent = `● ${labelText || 'Lokal'}`;
+        }
+      }
+    }
+
+    function isValidFirebaseConfig(cfg) {
+      if (!cfg || typeof cfg !== 'object') return false;
+      if (!cfg.apiKey || !cfg.projectId) return false;
+      if (String(cfg.apiKey).includes('ISI_') || String(cfg.projectId).includes('ISI_')) return false;
+      return true;
+    }
+
+    function getActiveFirebaseConfig() {
+      try {
+        const stored = localStorage.getItem(LS_FIREBASE_CONFIG_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (isValidFirebaseConfig(parsed)) return parsed;
+        }
+      } catch (e) {}
+      if (isValidFirebaseConfig(DEFAULT_FIREBASE_CONFIG)) {
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function parseFirebaseConfigText(rawText) {
+      if (!rawText || !rawText.trim()) return null;
+      let text = rawText.trim();
+
+      const firstBrace = text.indexOf('{');
+      const lastBrace = text.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        text = text.slice(firstBrace, lastBrace + 1);
+      }
+
+      try {
+        const direct = JSON.parse(text);
+        if (isValidFirebaseConfig(direct)) return direct;
+      } catch (e) {}
+
+      try {
+        const normalized = text
+          .replace(/\/\/.*$/gm, '')
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+          .replace(/:\s*'([^']*)'/g, ': "$1"')
+          .replace(/,\s*([}\]])/g, '$1');
+        const parsed = JSON.parse(normalized);
+        if (isValidFirebaseConfig(parsed)) return parsed;
+      } catch (e) {}
+
+      return null;
+    }
+
+    function disconnectFirestore() {
+      if (typeof firestoreUnsubscribe === 'function') {
+        try { firestoreUnsubscribe(); } catch (e) {}
+        firestoreUnsubscribe = null;
+      }
+      firestoreDb = null;
+      updateSyncStatusUI(false, 'Lokal');
+    }
+
+    function initCloudSync() {
+      disconnectFirestore();
+
+      const config = getActiveFirebaseConfig();
+      if (!config || typeof firebase === 'undefined' || !firebase.apps) {
+        updateSyncStatusUI(false, 'Lokal');
+        return;
+      }
+
+      try {
+        let appInstance;
+        if (firebase.apps.length > 0) {
+          appInstance = firebase.app();
+          if (appInstance.options && appInstance.options.projectId !== config.projectId) {
+            appInstance = firebase.initializeApp(config, `rk_app_${Date.now()}`);
+          }
+        } else {
+          appInstance = firebase.initializeApp(config);
+        }
+
+        firestoreDb = firebase.firestore(appInstance);
+        updateSyncStatusUI(true, 'Menghubungkan...');
+
+        firestoreUnsubscribe = firestoreDb
+          .collection(FIRESTORE_COLLECTION)
+          .onSnapshot(
+            (snapshot) => {
+              updateSyncStatusUI(true, 'Cloud Sync');
+              if (!snapshot.empty) {
+                const cloudItems = [];
+                snapshot.forEach((docSnap) => {
+                  const data = docSnap.data();
+                  if (data && data.hanzi) {
+                    cloudItems.push({
+                      id: data.id || docSnap.id,
+                      hanzi: String(data.hanzi || ''),
+                      pinyin: String(data.pinyin || ''),
+                      meaning: String(data.meaning || ''),
+                      category: String(data.category || 'Area Rotary Kiln'),
+                      createdAt: data.createdAt || null,
+                      order: typeof data.order === 'number' ? data.order : 9999
+                    });
+                  }
+                });
+
+                cloudItems.sort((a, b) => {
+                  if (a.order !== b.order) return a.order - b.order;
+                  return (b.createdAt || 0) - (a.createdAt || 0);
+                });
+
+                vocabList = cloudItems;
+                saveLocalVocab();
+                refreshAllViews();
+                if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
+                  renderAdminList();
+                }
+              }
+            },
+            () => {
+              updateSyncStatusUI(false, 'Lokal');
+            }
+          );
+      } catch (err) {
+        updateSyncStatusUI(false, 'Lokal');
+      }
+    }
+
+    async function uploadAllLocalToFirestore() {
+      if (!firestoreDb) {
+        showToast('⚠️ Hubungkan konfigurasi Firebase terlebih dahulu!', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnUploadBatchFirestore');
+      if (btn) btn.disabled = true;
+
+      try {
+        const itemsToUpload = vocabList.length > 0 ? vocabList : buildInitialVocabObjects();
+        const CHUNK_SIZE = 400;
+
+        for (let i = 0; i < itemsToUpload.length; i += CHUNK_SIZE) {
+          const chunk = itemsToUpload.slice(i, i + CHUNK_SIZE);
+          const batch = firestoreDb.batch();
+
+          chunk.forEach((item) => {
+            const docRef = firestoreDb.collection(FIRESTORE_COLLECTION).doc(item.id);
+            batch.set(docRef, {
+              id: item.id,
+              hanzi: item.hanzi,
+              pinyin: item.pinyin,
+              meaning: item.meaning,
+              category: item.category,
+              createdAt: item.createdAt || null,
+              order: typeof item.order === 'number' ? item.order : 9999
+            }, { merge: true });
+          });
+
+          await batch.commit();
+        }
+
+        showToast(`☁️ Berhasil mengunggah ${itemsToUpload.length} kosakata ke Firestore!`, 'success');
+      } catch (err) {
+        showToast('❌ Gagal upload ke Firestore. Periksa Rules & koneksi internet.', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 5. TEMA, KECEPATAN SUARA, NAVIGASI TAB, & STATISTIK PROGRESS
+    // =========================================================================
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (appSettings.theme === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      appSettings.theme = appSettings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveLocalSettings();
+    }
+
+    function toggleSpeechRate() {
+      const rates = [0.7, 1.0, 1.2];
+      const currentIdx = rates.indexOf(Number(appSettings.speechRate));
+      const nextRate = rates[(currentIdx + 1) % rates.length];
+      appSettings.speechRate = nextRate;
+      const labelEl = document.getElementById('speechRateLabel');
+      if (labelEl) labelEl.textContent = `${nextRate.toFixed(1)}x`;
+      saveLocalSettings();
+
+      const labels = {
+        0.7: 'Lambat (0.7x)',
+        1.0: 'Normal (1.0x)',
+        1.2: 'Cepat (1.2x)'
+      };
+      showToast(`Kecepatan suara: ${labels[nextRate]}`);
+    }
+
+    function switchTab(tabName) {
+      appSettings.activeTab = tabName;
+      saveLocalSettings();
+
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? 'nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-extrabold border-b-2 border-cyan-400 text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 transition flex items-center gap-2'
+          : 'nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-cyan-400 transition flex items-center gap-2';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold text-cyan-600 dark:text-cyan-400 bg-cyan-500/15 transition'
+          : 'mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400 transition';
+      });
+
+      try {
+        if (tabName === 'flashcard' && fcDeck.length === 0) initFlashcardDeck();
+        if (tabName === 'pasangkan' && document.getElementById('matchHanziCol').children.length === 0) startMatchGame();
+        if (tabName === 'susun' && !buildCurrentItem) nextBuildQuestion();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function getAllCategories() {
+      const catSet = new Set(DEFAULT_CATEGORIES);
+      vocabList.forEach(item => {
+        if (item.category) catSet.add(item.category);
+      });
+      return Array.from(catSet);
+    }
+
+    function populateCategoryDropdowns() {
+      const categories = getAllCategories();
+      const selects = ['fcCategorySelect', 'quizCategorySelect', 'matchCategorySelect', 'buildCategorySelect'];
+      selects.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prevVal = el.value;
+        el.innerHTML = `<option value="ALL">Semua Kategori (${vocabList.length})</option>` +
+          categories.map(cat => {
+            const count = vocabList.filter(v => v.category === cat).length;
+            return `<option value="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</option>`;
+          }).join('');
+        if (prevVal && (prevVal === 'ALL' || categories.includes(prevVal))) {
+          el.value = prevVal;
+        }
+      });
+
+      const adminCatSelect = document.getElementById('inputCategory');
+      if (adminCatSelect) {
+        adminCatSelect.innerHTML = categories
+          .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join('');
+      }
+    }
+
+    function updateGlobalProgressUI() {
+      const total = vocabList.length;
+      let mastered = 0;
+      let review = 0;
+      let newCount = 0;
+
+      vocabList.forEach(item => {
+        const st = userProgress[item.id];
+        if (st === 'mastered') mastered++;
+        if (st === 'review') review++;
+        if (isItemNew(item)) newCount++;
+      });
+
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      const headerProgressEl = document.getElementById('headerProgressText');
+      if (headerProgressEl) headerProgressEl.textContent = `${mastered}/${total} Hafal`;
+      const progressBarEl = document.getElementById('globalProgressBar');
+      if (progressBarEl) progressBarEl.style.width = `${pct}%`;
+
+      const countAllEl = document.getElementById('countAll');
+      const countNewEl = document.getElementById('countNew');
+      const countReviewEl = document.getElementById('countReview');
+      const countMasteredEl = document.getElementById('countMastered');
+      if (countAllEl) countAllEl.textContent = String(total);
+      if (countNewEl) countNewEl.textContent = String(newCount);
+      if (countReviewEl) countReviewEl.textContent = String(review);
+      if (countMasteredEl) countMasteredEl.textContent = String(mastered);
+    }
+
+    // =========================================================================
+    // 6. TAB 1: KAMUS, FILTER & FULL-SCREEN POINT-TO-SHOW
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPillsContainer');
+      if (!container) return;
+      const categories = getAllCategories();
+      const current = appSettings.selectedCategory || 'ALL';
+
+      const allActive = current === 'ALL';
+      let html = `
+        <button data-action="filter-category" data-cat="ALL"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${
+            allActive
+              ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+              : 'bg-cyan-50/70 dark:bg-[#132640] text-slate-700 dark:text-slate-300 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400'
+          }">
+          Semua (${vocabList.length})
+        </button>
+      `;
+
+      categories.forEach(cat => {
+        const count = vocabList.filter(v => v.category === cat).length;
+        const active = current === cat;
+        html += `
+          <button data-action="filter-category" data-cat="${escapeHtml(cat)}"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 border transition ${
+              active
+                ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-sm'
+                : 'bg-cyan-50/70 dark:bg-[#132640] text-slate-700 dark:text-slate-300 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400'
+            }">
+            ${escapeHtml(cat)} (${count})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateStatusPillsUI() {
+      const current = appSettings.statusFilter || 'all';
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        const active = btn.dataset.status === current;
+        btn.className = active
+          ? 'status-pill px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-400 transition'
+          : 'status-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 bg-cyan-50/50 dark:bg-[#132640]/70 text-slate-600 dark:text-slate-400 border border-transparent hover:border-cyan-500/40 transition';
+      });
+    }
+
+    function setCategoryFilter(cat) {
+      appSettings.selectedCategory = cat || 'ALL';
+      saveLocalSettings();
+      renderCategoryPills();
+      renderKamus();
+    }
+
+    function setStatusFilter(status) {
+      appSettings.statusFilter = status || 'all';
+      saveLocalSettings();
+      updateStatusPillsUI();
+      renderKamus();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      renderKamus();
+    }
+
+    function resetFilters() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      appSettings.selectedCategory = 'ALL';
+      appSettings.statusFilter = 'all';
+      saveLocalSettings();
+      renderCategoryPills();
+      updateStatusPillsUI();
+      renderKamus();
+    }
+
+    function toggleMastery(id) {
+      if (!id) return;
+      if (userProgress[id] === 'mastered') {
+        delete userProgress[id];
+        showToast('Status hafalan dibatalkan');
+      } else {
+        userProgress[id] = 'mastered';
+        showToast('✅ Ditandai Sudah Hafal!', 'success');
+      }
+      saveLocalProgress();
+      renderKamus();
+    }
+
+    function renderKamus() {
+      const grid = document.getElementById('kamusGrid');
+      const emptyEl = document.getElementById('kamusEmpty');
+      const countEl = document.getElementById('kamusResultCount');
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (!grid) return;
+
+      const rawQuery = searchInput ? searchInput.value.trim() : '';
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', rawQuery.length === 0);
+      }
+
+      const qLower = rawQuery.toLowerCase();
+      const qNoTone = normalizePinyin(rawQuery);
+      const catFilter = appSettings.selectedCategory || 'ALL';
+      const stFilter = appSettings.statusFilter || 'all';
+
+      filteredVocab = vocabList.filter(item => {
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+
+        const st = userProgress[item.id];
+        if (stFilter === 'new' && !isItemNew(item)) return false;
+        if (stFilter === 'review' && st !== 'review') return false;
+        if (stFilter === 'mastered' && st !== 'mastered') return false;
+
+        if (!rawQuery) return true;
+
+        const matchHanzi = item.hanzi.includes(rawQuery);
+        const matchPinyinRaw = item.pinyin.toLowerCase().includes(qLower);
+        const matchPinyinPlain = qNoTone.length > 0 && normalizePinyin(item.pinyin).includes(qNoTone);
+        const matchMeaning = item.meaning.toLowerCase().includes(qLower);
+        return matchHanzi || matchPinyinRaw || matchPinyinPlain || matchMeaning;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Menampilkan ${filteredVocab.length} kosakata`;
+      }
+
+      if (filteredVocab.length === 0) {
+        grid.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      grid.innerHTML = filteredVocab.map(item => {
+        const isMastered = userProgress[item.id] === 'mastered';
+        const isReview = userProgress[item.id] === 'review';
+        const itemIsNew = isItemNew(item);
+
+        return `
+          <div class="vocab-card bg-white dark:bg-[#0d1b2e] rounded-2xl p-4 border ${
+            isMastered
+              ? 'border-emerald-500/45'
+              : isReview
+              ? 'border-amber-500/45'
+              : 'border-cyan-200 dark:border-[#1e3a5f]'
+          } hover:border-cyan-400/70 shadow-sm flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  ${itemIsNew ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-black bg-amber-400 text-slate-950">NEW</span>' : ''}
+                  ${isReview ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-400">🔥 Ulangi</span>' : ''}
+                </div>
+
+                <button data-action="speak-item" data-id="${escapeHtml(item.id)}" title="Putar Suara Mandarin"
+                  class="w-9 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-600 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center text-base shrink-0 transition active:scale-90">
+                  🔊
+                </button>
+              </div>
+
+              <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white hanzi-font tracking-wide leading-snug">
+                ${escapeHtml(item.hanzi)}
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5">
+                ${escapeHtml(item.pinyin)}
+              </div>
+              <div class="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-200 mt-1.5 leading-snug">
+                ${escapeHtml(item.meaning)}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2.5 border-t border-cyan-100 dark:border-[#1e3a5f]/80">
+              <button data-action="toggle-master" data-id="${escapeHtml(item.id)}"
+                class="flex-1 whitespace-nowrap py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                  isMastered
+                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-500/40'
+                    : 'bg-cyan-50/80 dark:bg-[#132640] text-slate-600 dark:text-slate-300 hover:border-cyan-400 border border-transparent'
+                }">
+                <span>${isMastered ? '✅' : '⭕'}</span>
+                <span>${isMastered ? 'Sudah Hafal' : 'Tandai Hafal'}</span>
+              </button>
+
+              <button data-action="open-fullscreen" data-id="${escapeHtml(item.id)}" aria-label="Layar Penuh" title="Layar Penuh"
+                class="w-10 h-10 rounded-xl bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-500/30 flex items-center justify-center shrink-0 transition active:scale-95">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openFullScreenCard(id) {
+      const targetId = id || (filteredVocab[0] && filteredVocab[0].id) || (vocabList[0] && vocabList[0].id);
+      const item = vocabList.find(v => v.id === targetId);
+      if (!item) return;
+
+      currentFsId = item.id;
+      document.getElementById('fsCategoryBadge').textContent = item.category;
+      document.getElementById('fsHanzi').textContent = item.hanzi;
+      document.getElementById('fsPinyin').textContent = item.pinyin;
+      document.getElementById('fsMeaning').textContent = item.meaning;
+      document.getElementById('fullScreenModal').classList.remove('hidden');
+    }
+
+    function closeFullScreenCard() {
+      stopCurrentAudio();
+      document.getElementById('fullScreenModal').classList.add('hidden');
+      currentFsId = null;
+    }
+
+    function navigateFullScreen(delta) {
+      const list = filteredVocab.length > 0 ? filteredVocab : vocabList;
+      if (list.length === 0) return;
+      const idx = list.findIndex(v => v.id === currentFsId);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+      openFullScreenCard(list[nextIdx].id);
+    }
+
+    // =========================================================================
+    // 7. TAB 2: FLASHCARD 3D FLIP & SPACED REPETITION
+    // =========================================================================
+    function initFlashcardDeck() {
+      const catEl = document.getElementById('fcCategorySelect');
+      const filterEl = document.getElementById('fcFilterSelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      const filter = filterEl ? filterEl.value : 'all';
+
+      let pool = vocabList.filter(item => {
+        if (cat !== 'ALL' && item.category !== cat) return false;
+        const st = userProgress[item.id];
+        if (filter === 'unmastered' && st === 'mastered') return false;
+        if (filter === 'review' && st !== 'review') return false;
+        if (filter === 'new' && !isItemNew(item)) return false;
+        return true;
+      });
+
+      if (pool.length === 0) {
+        pool = cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat);
+      }
+
+      fcDeck = pool;
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcardDeck() {
+      fcDeck = shuffleArray(fcDeck);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('🔀 Kartu diacak!');
+    }
+
+    function toggleFcOption(optKey) {
+      if (!optKey || !(optKey in fcOptions)) return;
+      fcOptions[optKey] = !fcOptions[optKey];
+
+      const btnMap = {
+        hidePinyin: 'btnHidePinyin',
+        hideHanzi: 'btnHideHanzi',
+        autoAudio: 'btnAutoAudio'
+      };
+      const btn = document.getElementById(btnMap[optKey]);
+      if (btn) {
+        btn.className = fcOptions[optKey]
+          ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition bg-cyan-500 text-slate-950 border-cyan-400'
+          : 'px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-cyan-50/70 dark:bg-[#132640] border-cyan-200 dark:border-[#1e3a5f]';
+      }
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcDeck.length === 0) return;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const card = fcDeck[fcIndex];
+
+      const inner = document.getElementById('fcCardInner');
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', fcFlipped);
+      }
+
+      document.getElementById('fcCounterText').textContent = `Kartu ${fcIndex + 1} / ${fcDeck.length}`;
+      document.getElementById('fcSessionStats').textContent = `Hafal Sesi Ini: ${fcSessionMastered}`;
+
+      document.getElementById('fcFrontCategory').textContent = card.category;
+      document.getElementById('fcBackCategory').textContent = card.category;
+
+      const frontHanziEl = document.getElementById('fcFrontHanzi');
+      const frontPinyinEl = document.getElementById('fcFrontPinyin');
+      const hintEl = document.getElementById('fcHiddenHint');
+
+      frontHanziEl.textContent = fcOptions.hideHanzi ? '• • •' : card.hanzi;
+      frontPinyinEl.textContent = fcOptions.hidePinyin ? '••••••' : card.pinyin;
+      hintEl.classList.toggle('hidden', !(fcOptions.hideHanzi || fcOptions.hidePinyin));
+
+      document.getElementById('fcBackMeaning').textContent = card.meaning;
+      document.getElementById('fcBackHanzi').textContent = card.hanzi;
+      document.getElementById('fcBackPinyin').textContent = card.pinyin;
+
+      if (fcOptions.autoAudio && !fcFlipped) {
+        speakMandarin(card.hanzi);
+      }
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const inner = document.getElementById('fcCardInner');
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', fcFlipped);
+      }
+    }
+
+    function rateFlashcard(isMastered) {
+      if (fcDeck.length === 0) return;
+      const currentCard = fcDeck[fcIndex];
+
+      if (isMastered) {
+        userProgress[currentCard.id] = 'mastered';
+        fcSessionMastered++;
+        saveLocalProgress();
+        renderKamus();
+        fcDeck.splice(fcIndex, 1);
+        if (fcDeck.length === 0) {
+          showToast('🎉 Semua kartu di dek ini sudah hafal!', 'success');
+          initFlashcardDeck();
+          return;
+        }
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+      } else {
+        userProgress[currentCard.id] = 'review';
+        saveLocalProgress();
+        renderKamus();
+        // Ulangi kartu 3 posisi berikutnya dalam sesi
+        const [removed] = fcDeck.splice(fcIndex, 1);
+        const insertPos = Math.min(fcIndex + 2, fcDeck.length);
+        fcDeck.splice(insertPos, 0, removed);
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+        showToast('🔥 Kartu dijadwalkan ulang 3 giliran lagi');
+      }
+
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: KUIS CEPAT (PILIHAN GANDA + AUDIO QUIZ)
+    // =========================================================================
+    function selectQuizDir(dir) {
+      quizDirection = dir || 'hanzi-to-id';
+      document.querySelectorAll('.quiz-dir-btn').forEach(btn => {
+        const active = btn.dataset.dir === quizDirection;
+        btn.className = active
+          ? 'quiz-dir-btn p-3 rounded-xl border-2 border-cyan-400 bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-center text-xs font-extrabold transition'
+          : 'quiz-dir-btn p-3 rounded-xl border border-cyan-200 dark:border-[#1e3a5f] bg-cyan-50/60 dark:bg-[#132640] text-slate-600 dark:text-slate-300 text-center text-xs font-bold transition';
+      });
+    }
+
+    function startQuiz(customPool) {
+      const catEl = document.getElementById('quizCategorySelect');
+      const countEl = document.getElementById('quizCountSelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      const countVal = countEl ? countEl.value : '10';
+
+      let basePool = Array.isArray(customPool) && customPool.length > 0
+        ? customPool
+        : (cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat));
+
+      if (basePool.length < 4) {
+        basePool = [...vocabList];
+      }
+
+      const shuffled = shuffleArray(basePool);
+      const limit = countVal === 'all' ? shuffled.length : Math.min(parseInt(countVal, 10) || 10, shuffled.length);
+      const selectedItems = shuffled.slice(0, limit);
+
+      quizQuestions = selectedItems.map(item => {
+        const distractors = shuffleArray(vocabList.filter(v => v.id !== item.id)).slice(0, 3);
+        const options = shuffleArray([item, ...distractors]);
+        return { item, options, dir: quizDirection };
+      });
+
+      quizCurrentIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizWrongItems = [];
+      quizLocked = false;
+
+      document.getElementById('quizSetupCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizCurrentIdx];
+      if (!q) return;
+      quizLocked = false;
+
+      document.getElementById('quizProgressLabel').textContent = `Soal ${quizCurrentIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quizScoreLabel').textContent = `Skor: ${quizScore}`;
+
+      const streakBadge = document.getElementById('quizStreakBadge');
+      if (quizStreak >= 2) {
+        streakBadge.textContent = `🔥 ${quizStreak}x Combo!`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      const hintEl = document.getElementById('quizPromptHint');
+      const mainEl = document.getElementById('quizPromptMain');
+      const subEl = document.getElementById('quizPromptSub');
+      const speakBtn = document.getElementById('quizSpeakBtn');
+      const optsGrid = document.getElementById('quizOptionsGrid');
+
+      if (q.dir === 'hanzi-to-id') {
+        hintEl.textContent = 'Pilih arti bahasa Indonesia yang tepat';
+        mainEl.textContent = q.item.hanzi;
+        mainEl.className = 'text-4xl sm:text-5xl font-black text-slate-900 dark:text-white hanzi-font py-2';
+        subEl.textContent = q.item.pinyin;
+        subEl.classList.remove('hidden');
+        speakBtn.classList.remove('hidden');
+      } else if (q.dir === 'id-to-hanzi') {
+        hintEl.textContent = 'Pilih karakter Hanzi yang sesuai';
+        mainEl.textContent = q.item.meaning;
+        mainEl.className = 'text-2xl sm:text-3xl font-black text-slate-900 dark:text-white py-2';
+        subEl.classList.add('hidden');
+        speakBtn.classList.add('hidden');
+      } else {
+        hintEl.textContent = 'Dengarkan audio Mandarin lalu pilih Hanzi-nya';
+        mainEl.textContent = '🎧 Dengarkan Suara';
+        mainEl.className = 'text-2xl sm:text-3xl font-black text-cyan-400 py-2';
+        subEl.classList.add('hidden');
+        speakBtn.classList.remove('hidden');
+        speakMandarin(q.item.hanzi, speakBtn);
+      }
+
+      optsGrid.innerHTML = q.options.map((opt, idx) => {
+        const label = q.dir === 'hanzi-to-id'
+          ? escapeHtml(opt.meaning)
+          : `<span class="text-xl font-black hanzi-font mr-2">${escapeHtml(opt.hanzi)}</span> <span class="text-xs text-cyan-500">(${escapeHtml(opt.pinyin)})</span>`;
+
+        return `
+          <button data-action="quiz-answer" data-id="${escapeHtml(opt.id)}"
+            class="quiz-opt-btn w-full p-3.5 rounded-2xl bg-cyan-50/70 dark:bg-[#132640] hover:border-cyan-400 border-2 border-cyan-200 dark:border-[#1e3a5f] text-left font-bold text-sm flex items-center gap-3 transition">
+            <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span class="flex-1">${label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function submitQuizAnswer(selectedId) {
+      if (quizLocked) return;
+      quizLocked = true;
+
+      const q = quizQuestions[quizCurrentIdx];
+      const isCorrect = selectedId === q.item.id;
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        const optId = btn.dataset.id;
+        if (optId === q.item.id) {
+          btn.className = 'quiz-opt-btn w-full p-3.5 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-emerald-700 dark:text-emerald-200 text-left font-extrabold text-sm flex items-center gap-3';
+        } else if (optId === selectedId && !isCorrect) {
+          btn.className = 'quiz-opt-btn w-full p-3.5 rounded-2xl bg-rose-500/25 border-2 border-rose-500 text-rose-700 dark:text-rose-200 text-left font-bold text-sm flex items-center gap-3';
+        }
+      });
+
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+      } else {
+        quizStreak = 0;
+        quizWrongItems.push(q.item);
+        userProgress[q.item.id] = 'review';
+        saveLocalProgress();
+      }
+
+      setTimeout(() => {
+        quizCurrentIdx++;
+        if (quizCurrentIdx < quizQuestions.length) {
+          renderQuizQuestion();
+        } else {
+          showQuizResult();
+        }
+      }, 950);
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = total > 0 ? Math.round((quizScore / total) * 100) : 0;
+      document.getElementById('quizFinalScore').textContent = `${quizScore} / ${total}`;
+      document.getElementById('quizFinalPercent').textContent = `Akurasi ${pct}%`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      const wrongListEl = document.getElementById('quizWrongList');
+
+      if (quizWrongItems.length > 0) {
+        retryBtn.classList.remove('hidden');
+        wrongListEl.innerHTML = `<p class="text-xs font-bold text-rose-400 mb-1">Perlu dipelajari lagi (${quizWrongItems.length}):</p>` +
+          quizWrongItems.map(item => `
+            <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-black hanzi-font text-base mr-1.5">${escapeHtml(item.hanzi)}</span>
+                <span class="text-cyan-400">${escapeHtml(item.pinyin)}</span> — ${escapeHtml(item.meaning)}
+              </div>
+              <button data-action="speak-item" data-id="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300">🔊</button>
+            </div>
+          `).join('');
+      } else {
+        retryBtn.classList.add('hidden');
+        wrongListEl.innerHTML = `<p class="text-xs font-bold text-emerald-400 text-center">Sempurna! Tidak ada jawaban yang salah.</p>`;
+      }
+      renderKamus();
+    }
+
+    function resetQuizUI() {
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizSetupCard').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 9. TAB 4: PASANGKAN KARTU (MATCHING GAME 6 PASANG)
+    // =========================================================================
+    function startMatchGame() {
+      if (matchInterval) {
+        clearInterval(matchInterval);
+        matchInterval = null;
+      }
+
+      const catEl = document.getElementById('matchCategorySelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      let pool = cat === 'ALL' ? [...vocabList] : vocabList.filter(v => v.category === cat);
+      if (pool.length < 6) pool = [...vocabList];
+
+      const pairs = shuffleArray(pool).slice(0, 6);
+      const leftTiles = shuffleArray(pairs);
+      const rightTiles = shuffleArray(pairs);
+
+      matchSelectedHanzi = null;
+      matchSelectedMeaning = null;
+      matchSolved = 0;
+      matchSeconds = 0;
+
+      document.getElementById('matchSolvedCount').textContent = '0';
+      document.getElementById('matchTimer').textContent = '00:00';
+
+      matchInterval = setInterval(() => {
+        matchSeconds++;
+        const mins = String(Math.floor(matchSeconds / 60)).padStart(2, '0');
+        const secs = String(matchSeconds % 60).padStart(2, '0');
+        const timerEl = document.getElementById('matchTimer');
+        if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      const hanziCol = document.getElementById('matchHanziCol');
+      const meaningCol = document.getElementById('matchMeaningCol');
+
+      hanziCol.innerHTML = leftTiles.map(item => `
+        <button data-action="match-pick" data-side="hanzi" data-id="${escapeHtml(item.id)}"
+          class="match-tile w-full min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#0d1b2e] border-2 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400 text-center transition flex flex-col items-center justify-center">
+          <span class="text-xl sm:text-2xl font-black hanzi-font">${escapeHtml(item.hanzi)}</span>
+        </button>
+      `).join('');
+
+      meaningCol.innerHTML = rightTiles.map(item => `
+        <button data-action="match-pick" data-side="meaning" data-id="${escapeHtml(item.id)}"
+          class="match-tile w-full min-h-[64px] p-3 rounded-2xl bg-white dark:bg-[#0d1b2e] border-2 border-cyan-200 dark:border-[#1e3a5f] hover:border-cyan-400 text-center text-xs sm:text-sm font-bold transition flex items-center justify-center">
+          ${escapeHtml(item.meaning)}
+        </button>
+      `).join('');
+    }
+
+    function selectMatchTile(side, id, el) {
+      if (!el || el.disabled) return;
+
+      if (side === 'hanzi') {
+        document.querySelectorAll('[data-side="hanzi"]:not([disabled])').forEach(btn => {
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+        });
+        el.classList.add('border-cyan-400', 'bg-cyan-500/20');
+        matchSelectedHanzi = { id, el };
+        const item = vocabList.find(v => v.id === id);
+        if (item) speakMandarin(item.hanzi);
+      } else {
+        document.querySelectorAll('[data-side="meaning"]:not([disabled])').forEach(btn => {
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/20');
+        });
+        el.classList.add('border-cyan-400', 'bg-cyan-500/20');
+        matchSelectedMeaning = { id, el };
+      }
+
+      if (matchSelectedHanzi && matchSelectedMeaning) {
+        const h = matchSelectedHanzi;
+        const m = matchSelectedMeaning;
+        matchSelectedHanzi = null;
+        matchSelectedMeaning = null;
+
+        if (h.id === m.id) {
+          h.el.disabled = true;
+          m.el.disabled = true;
+          h.el.className = 'match-tile w-full min-h-[64px] p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-600 dark:text-emerald-300 text-center flex flex-col items-center justify-center opacity-80';
+          m.el.className = 'match-tile w-full min-h-[64px] p-3 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-600 dark:text-emerald-300 text-center text-xs sm:text-sm font-bold flex items-center justify-center opacity-80';
+          matchSolved++;
+          document.getElementById('matchSolvedCount').textContent = String(matchSolved);
+
+          if (matchSolved === 6) {
+            if (matchInterval) clearInterval(matchInterval);
+            showToast(`🎉 Selesai dalam ${document.getElementById('matchTimer').textContent}!`, 'success');
+          }
+        } else {
+          h.el.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          m.el.classList.add('border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          setTimeout(() => {
+            h.el.classList.remove('border-cyan-400', 'bg-cyan-500/20', 'border-rose-500', 'bg-rose-500/20', 'animate-shake');
+            m.el.classList.remove('border-cyan-400', 'bg-cyan-500/20', 'border-rose-500', 'bg-rose-500/20', 'animate-shake');
+          }, 420);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. TAB 5: SUSUN KATA (CHARACTER BUILDER)
+    // =========================================================================
+    function nextBuildQuestion() {
+      const catEl = document.getElementById('buildCategorySelect');
+      const cat = catEl ? catEl.value : 'ALL';
+      let pool = vocabList.filter(v => (cat === 'ALL' || v.category === cat) && v.hanzi.length >= 2);
+      if (pool.length === 0) {
+        pool = vocabList.filter(v => v.hanzi.length >= 2);
+      }
+
+      buildCurrentItem = pool[Math.floor(Math.random() * pool.length)];
+      if (!buildCurrentItem) return;
+
+      const targetChars = Array.from(buildCurrentItem.hanzi);
+      const extraChars = shuffleArray(
+        vocabList
+          .filter(v => v.id !== buildCurrentItem.id)
+          .flatMap(v => Array.from(v.hanzi))
+          .filter(ch => !targetChars.includes(ch) && /[\u4e00-\u9fa5]/.test(ch))
+      ).slice(0, Math.max(3, 6 - targetChars.length));
+
+      buildPool = shuffleArray([...targetChars, ...extraChars]);
+      buildSelectedIndices = [];
+      renderBuildUI();
+    }
+
+    function renderBuildUI() {
+      if (!buildCurrentItem) return;
+      document.getElementById('buildCatBadge').textContent = buildCurrentItem.category;
+      document.getElementById('buildTargetMeaning').textContent = buildCurrentItem.meaning;
+      document.getElementById('buildPinyinHint').textContent = buildCurrentItem.pinyin;
+
+      const slotsEl = document.getElementById('buildAnswerSlots');
+      const poolEl = document.getElementById('buildCharPool');
+
+      if (buildSelectedIndices.length === 0) {
+        slotsEl.innerHTML = `<span class="text-xs text-slate-400">Ketuk karakter di bawah untuk menyusun...</span>`;
+      } else {
+        slotsEl.innerHTML = buildSelectedIndices.map((poolIdx, pos) => `
+          <button data-action="build-remove" data-pos="${pos}"
+            class="w-12 h-12 rounded-xl bg-cyan-500 text-slate-950 font-black text-2xl hanzi-font shadow-md flex items-center justify-center">
+            ${escapeHtml(buildPool[poolIdx])}
+          </button>
+        `).join('');
+      }
+
+      poolEl.innerHTML = buildPool.map((ch, idx) => {
+        const used = buildSelectedIndices.includes(idx);
+        return `
+          <button data-action="build-pick" data-idx="${idx}" ${used ? 'disabled' : ''}
+            class="w-13 h-13 px-4 py-2.5 rounded-2xl font-black text-2xl hanzi-font border-2 transition ${
+              used
+                ? 'opacity-25 bg-slate-200 dark:bg-[#132640] border-transparent cursor-not-allowed'
+                : 'bg-white dark:bg-[#0d1b2e] border-cyan-300 dark:border-[#1e3a5f] hover:border-cyan-400 shadow-sm active:scale-90'
+            }">
+            ${escapeHtml(ch)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickBuildChar(poolIdx) {
+      if (!buildCurrentItem || isNaN(poolIdx) || buildSelectedIndices.includes(poolIdx)) return;
+      buildSelectedIndices.push(poolIdx);
+      renderBuildUI();
+
+      const targetLen = Array.from(buildCurrentItem.hanzi).length;
+      if (buildSelectedIndices.length === targetLen) {
+        const builtStr = buildSelectedIndices.map(i => buildPool[i]).join('');
+        if (builtStr === buildCurrentItem.hanzi) {
+          buildScore++;
+          document.getElementById('buildScoreText').textContent = String(buildScore);
+          speakMandarin(buildCurrentItem.hanzi);
+          showToast(`✅ Tepat! ${buildCurrentItem.hanzi} (${buildCurrentItem.pinyin})`, 'success');
+          setTimeout(nextBuildQuestion, 900);
+        } else {
+          const slotsEl = document.getElementById('buildAnswerSlots');
+          slotsEl.classList.add('border-rose-500', 'animate-shake');
+          showToast('❌ Urutan belum tepat, coba lagi!', 'error');
+          setTimeout(() => {
+            slotsEl.classList.remove('border-rose-500', 'animate-shake');
+            buildSelectedIndices = [];
+            renderBuildUI();
+          }, 550);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 11. MODE ADMIN (PIN PROTECTION + CRUD FIRESTORE + CLOUD & BACKUP)
+    // =========================================================================
+    function getAdminPin() {
+      return localStorage.getItem(LS_ADMIN_PIN_KEY) || DEFAULT_ADMIN_PIN;
+    }
+
+    function openAdminGate() {
+      const pinInput = document.getElementById('adminPinInput');
+      if (pinInput) pinInput.value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => { if (pinInput) pinInput.focus(); }, 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const entered = document.getElementById('adminPinInput').value.trim();
+      if (entered === getAdminPin()) {
+        closePinModal();
+        openAdminPanel();
+      } else {
+        showToast('❌ PIN tidak sesuai', 'error');
+      }
+    }
+
+    function switchAdminSubTab(subtab) {
+      document.getElementById('adminSubTabForm').classList.toggle('hidden', subtab !== 'form');
+      document.getElementById('adminSubTabList').classList.toggle('hidden', subtab !== 'list');
+      document.getElementById('adminSubTabCloud').classList.toggle('hidden', subtab !== 'cloud');
+
+      const map = {
+        form: 'adminTabBtnForm',
+        list: 'adminTabBtnList',
+        cloud: 'adminTabBtnCloud'
+      };
+      Object.entries(map).forEach(([key, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.className = key === subtab
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow-sm transition'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition';
+      });
+
+      if (subtab === 'list') {
+        renderAdminList();
+      }
+    }
+
+    function openAdminPanel() {
+      populateCategoryDropdowns();
+      resetVocabForm();
+      renderAdminList();
+      switchAdminSubTab('form');
+
+      const cfgTextarea = document.getElementById('firebaseConfigInput');
+      const activeCfg = getActiveFirebaseConfig();
+      if (cfgTextarea) {
+        cfgTextarea.value = activeCfg ? JSON.stringify(activeCfg, null, 2) : '';
+      }
+
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+    }
+
+    function handleSaveFirebaseConfig() {
+      const raw = document.getElementById('firebaseConfigInput').value;
+      const parsed = parseFirebaseConfigText(raw);
+      if (!parsed) {
+        showToast('❌ Format firebaseConfig tidak valid', 'error');
+        return;
+      }
+
+      try {
+        localStorage.setItem(LS_FIREBASE_CONFIG_KEY, JSON.stringify(parsed));
+      } catch (e) {}
+
+      initCloudSync();
+      showToast('☁️ Konfigurasi Firebase disimpan & dihubungkan!', 'success');
+    }
+
+    function handleResetFirebaseConfig() {
+      try {
+        localStorage.removeItem(LS_FIREBASE_CONFIG_KEY);
+      } catch (e) {}
+      const cfgTextarea = document.getElementById('firebaseConfigInput');
+      if (cfgTextarea) cfgTextarea.value = '';
+      initCloudSync();
+      showToast('🔌 Koneksi cloud diputuskan, kembali ke mode Lokal');
+    }
+
+    function changeAdminPin() {
+      const newPin = document.getElementById('newPinInput').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN minimal 4 angka', 'error');
+        return;
+      }
+      localStorage.setItem(LS_ADMIN_PIN_KEY, newPin);
+      document.getElementById('newPinInput').value = '';
+      showToast('✅ PIN Admin berhasil diperbarui!', 'success');
+    }
+
+    function resetVocabForm() {
+      document.getElementById('editItemId').value = '';
+      document.getElementById('inputHanzi').value = '';
+      document.getElementById('inputPinyin').value = '';
+      document.getElementById('inputMeaning').value = '';
+      const catSel = document.getElementById('inputCategory');
+      if (catSel && catSel.options.length > 0) catSel.selectedIndex = 0;
+      document.getElementById('formModeTitle').textContent = '➕ Tambah Kosakata Baru';
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+    }
+
+    async function handleSaveVocabForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const hanzi = document.getElementById('inputHanzi').value.trim();
+      const pinyin = document.getElementById('inputPinyin').value.trim();
+      const meaning = document.getElementById('inputMeaning').value.trim();
+      const category = document.getElementById('inputCategory').value.trim();
+
+      if (!hanzi || !pinyin || !meaning || !category) return;
+
+      const duplicateItem = vocabList.find(v => v.hanzi === hanzi && v.id !== editId);
+      if (duplicateItem) {
+        showToast(`⚠️ Kosakata "${hanzi}" sudah ada di kategori ${duplicateItem.category}!`, 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = vocabList.findIndex(v => v.id === editId);
+        if (idx !== -1) {
+          const updated = {
+            ...vocabList[idx],
+            hanzi,
+            pinyin,
+            meaning,
+            category
+          };
+          vocabList[idx] = updated;
+          saveLocalVocab();
+
+          if (firestoreDb) {
+            try {
+              await firestoreDb.collection(FIRESTORE_COLLECTION).doc(editId).set(updated, { merge: true });
+            } catch (err) {
+              showToast('⚠️ Tersimpan lokal, gagal sinkron ke Firestore', 'error');
+            }
+          }
+          showToast('✅ Kosakata berhasil diperbarui!', 'success');
+        }
+      } else {
+        const newId = `custom_${Date.now()}`;
+        const newItem = {
+          id: newId,
+          hanzi,
+          pinyin,
+          meaning,
+          category,
+          createdAt: Date.now(),
+          order: 0
+        };
+        vocabList.unshift(newItem);
+        saveLocalVocab();
+
+        if (firestoreDb) {
+          try {
+            await firestoreDb.collection(FIRESTORE_COLLECTION).doc(newId).set(newItem);
+          } catch (err) {
+            showToast('⚠️ Tersimpan lokal, gagal kirim ke Firestore', 'error');
+          }
+        }
+        showToast('🆕 Kosakata baru ditambahkan!', 'success');
+      }
+
+      resetVocabForm();
+      refreshAllViews();
+      renderAdminList();
+    }
+
+    function editVocabFromAdmin(id) {
+      const item = vocabList.find(v => v.id === id);
+      if (!item) return;
+      switchAdminSubTab('form');
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('inputHanzi').value = item.hanzi;
+      document.getElementById('inputPinyin').value = item.pinyin;
+      document.getElementById('inputMeaning').value = item.meaning;
+      document.getElementById('inputCategory').value = item.category;
+      document.getElementById('formModeTitle').textContent = `✏️ Edit Kosakata: ${item.hanzi}`;
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+    }
+
+    async function deleteVocabFromAdmin(id) {
+      vocabList = vocabList.filter(v => v.id !== id);
+      saveLocalVocab();
+
+      if (firestoreDb) {
+        try {
+          await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
+        } catch (err) {
+          showToast('⚠️ Terhapus lokal, gagal hapus di Firestore', 'error');
+        }
+      }
+
+      refreshAllViews();
+      renderAdminList();
+      showToast('🗑️ Kosakata dihapus');
+    }
+
+    function resetDefaultVocab() {
+      vocabList = buildInitialVocabObjects();
+      saveLocalVocab();
+      refreshAllViews();
+      renderAdminList();
+      showToast('↺ 195 kosakata bawaan dipulihkan!', 'success');
+    }
+
+    function renderAdminList() {
+      const searchEl = document.getElementById('adminSearchInput');
+      const listEl = document.getElementById('adminVocabList');
+      if (!listEl) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const items = vocabList.filter(v =>
+        !q ||
+        v.hanzi.includes(q) ||
+        v.pinyin.toLowerCase().includes(q) ||
+        v.meaning.toLowerCase().includes(q) ||
+        v.category.toLowerCase().includes(q)
+      );
+
+      listEl.innerHTML = items.map(item => `
+        <div class="p-3 flex items-center justify-between gap-2 text-xs hover:bg-cyan-50/60 dark:hover:bg-[#132640]/60">
+          <div class="min-w-0">
+            <div class="font-bold truncate">
+              <span class="text-base hanzi-font mr-1.5">${escapeHtml(item.hanzi)}</span>
+              <span class="text-cyan-500">${escapeHtml(item.pinyin)}</span>
+              ${isItemNew(item) ? '<span class="ml-1 px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black">NEW</span>' : ''}
+            </div>
+            <div class="text-slate-500 truncate">${escapeHtml(item.meaning)} • <span class="italic">${escapeHtml(item.category)}</span></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="admin-edit" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold">Edit</button>
+            <button type="button" data-action="admin-delete" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const header = 'Hanzi,Pinyin,Terjemahan,Kategori\n';
+      const rows = vocabList.map(v =>
+        [v.hanzi, v.pinyin, v.meaning, v.category]
+          .map(field => `"${String(field).replace(/"/g, '""')}"`)
+          .join(',')
+      ).join('\n');
+      triggerDownload('\uFEFF' + header + rows, 'Kosakata_Rotary_Kiln.csv', 'text/csv;charset=utf-8;');
+      showToast('📥 File CSV berhasil diunduh!', 'success');
+    }
+
+    function exportJSON() {
+      triggerDownload(JSON.stringify(vocabList, null, 2), 'Backup_Kosakata_Rotary_Kiln.json', 'application/json');
+      showToast('📥 Backup JSON berhasil diunduh!', 'success');
+    }
+
+    function handleImportJSONFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            showToast('❌ Format file JSON tidak valid', 'error');
+            return;
+          }
+          const validItems = parsed
+            .filter(it => it && it.hanzi && it.meaning)
+            .map((it, idx) => ({
+              id: it.id || `imp_${Date.now()}_${idx}`,
+              hanzi: String(it.hanzi).trim(),
+              pinyin: String(it.pinyin || '').trim(),
+              meaning: String(it.meaning).trim(),
+              category: String(it.category || 'Area Rotary Kiln').trim(),
+              createdAt: it.createdAt || null,
+              order: typeof it.order === 'number' ? it.order : idx + 1
+            }));
+
+          if (validItems.length === 0) {
+            showToast('❌ Tidak ada item kosakata yang valid di JSON', 'error');
+            return;
+          }
+
+          vocabList = validItems;
+          saveLocalVocab();
+          refreshAllViews();
+          renderAdminList();
+          showToast(`📤 Berhasil mengimpor ${validItems.length} kosakata!`, 'success');
+        } catch (err) {
+          showToast('❌ Gagal membaca file JSON', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 12. EVENT DELEGATION TERPUSAT (AMAN DARI KARAKTER KHUSUS / TANDA KUTIP)
+    // =========================================================================
+    function bindEvents() {
+      document.body.addEventListener('click', (e) => {
+        const actionEl = e.target.closest('[data-action]');
+        if (!actionEl) return;
+
+        const action = actionEl.dataset.action;
+
+        switch (action) {
+          // Header & Navigasi
+          case 'toggle-rate':
+            toggleSpeechRate();
+            break;
+          case 'toggle-theme':
+            toggleTheme();
+            break;
+          case 'open-admin-gate':
+            openAdminGate();
+            break;
+          case 'switch-tab':
+            switchTab(actionEl.dataset.tab);
+            break;
+
+          // Tab Kamus
+          case 'clear-search':
+            clearSearch();
+            break;
+          case 'filter-status':
+            setStatusFilter(actionEl.dataset.status);
+            break;
+          case 'filter-category':
+            setCategoryFilter(actionEl.dataset.cat);
+            break;
+          case 'reset-filters':
+            resetFilters();
+            break;
+          case 'speak-item': {
+            e.stopPropagation();
+            const item = vocabList.find(v => v.id === actionEl.dataset.id);
+            if (item) speakMandarin(item.hanzi, actionEl);
+            break;
+          }
+          case 'toggle-master':
+            toggleMastery(actionEl.dataset.id);
+            break;
+          case 'open-fullscreen':
+            openFullScreenCard(actionEl.dataset.id);
+            break;
+          case 'open-fullscreen-first':
+            openFullScreenCard(filteredVocab[0] && filteredVocab[0].id);
+            break;
+
+          // Modal Fullscreen
+          case 'fs-close':
+            closeFullScreenCard();
+            break;
+          case 'fs-speak': {
+            const item = vocabList.find(v => v.id === currentFsId);
+            if (item) speakMandarin(item.hanzi, actionEl);
+            break;
+          }
+          case 'fs-prev':
+            navigateFullScreen(-1);
+            break;
+          case 'fs-next':
+            navigateFullScreen(1);
+            break;
+
+          // Tab Flashcard
+          case 'fc-toggle-opt':
+            toggleFcOption(actionEl.dataset.opt);
+            break;
+          case 'fc-shuffle':
+            shuffleFlashcardDeck();
+            break;
+          case 'fc-speak': {
+            e.stopPropagation();
+            const card = fcDeck[fcIndex];
+            if (card) speakMandarin(card.hanzi, actionEl);
+            break;
+          }
+          case 'fc-flip':
+            flipFlashcard();
+            break;
+          case 'fc-rate-forget':
+            rateFlashcard(false);
+            break;
+          case 'fc-rate-master':
+            rateFlashcard(true);
+            break;
+
+          // Tab Kuis
+          case 'quiz-dir':
+            selectQuizDir(actionEl.dataset.dir);
+            break;
+          case 'quiz-start':
+            startQuiz();
+            break;
+          case 'quiz-speak': {
+            const current = quizQuestions[quizCurrentIdx];
+            if (current) speakMandarin(current.item.hanzi, actionEl);
+            break;
+          }
+          case 'quiz-answer':
+            submitQuizAnswer(actionEl.dataset.id);
+            break;
+          case 'quiz-retry-wrong':
+            if (quizWrongItems.length > 0) startQuiz([...quizWrongItems]);
+            break;
+          case 'quiz-reset':
+            resetQuizUI();
+            break;
+
+          // Tab Cocokkan
+          case 'match-new':
+            startMatchGame();
+            break;
+          case 'match-pick':
+            selectMatchTile(actionEl.dataset.side, actionEl.dataset.id, actionEl);
+            break;
+
+          // Tab Susun
+          case 'build-speak':
+            if (buildCurrentItem) speakMandarin(buildCurrentItem.hanzi, actionEl);
+            break;
+          case 'build-backspace':
+            buildSelectedIndices.pop();
+            renderBuildUI();
+            break;
+          case 'build-clear':
+            buildSelectedIndices = [];
+            renderBuildUI();
+            break;
+          case 'build-next':
+            nextBuildQuestion();
+            break;
+          case 'build-pick':
+            pickBuildChar(parseInt(actionEl.dataset.idx, 10));
+            break;
+          case 'build-remove':
+            buildSelectedIndices.splice(parseInt(actionEl.dataset.pos, 10), 1);
+            renderBuildUI();
+            break;
+
+          // Modal Admin
+          case 'close-pin-modal':
+            closePinModal();
+            break;
+          case 'verify-pin':
+            verifyAdminPin();
+            break;
+          case 'close-admin-panel':
+            closeAdminPanel();
+            break;
+          case 'admin-subtab':
+            switchAdminSubTab(actionEl.dataset.subtab);
+            break;
+          case 'admin-cancel-edit':
+            resetVocabForm();
+            break;
+          case 'admin-save-firebase':
+            handleSaveFirebaseConfig();
+            break;
+          case 'admin-reset-firebase':
+            handleResetFirebaseConfig();
+            break;
+          case 'admin-upload-batch':
+            uploadAllLocalToFirestore();
+            break;
+          case 'admin-export-csv':
+            exportCSV();
+            break;
+          case 'admin-export-json':
+            exportJSON();
+            break;
+          case 'admin-import-json-btn':
+            document.getElementById('importJsonFileInput')?.click();
+            break;
+          case 'admin-reset-default':
+            resetDefaultVocab();
+            break;
+          case 'admin-change-pin':
+            changeAdminPin();
+            break;
+          case 'admin-edit':
+            editVocabFromAdmin(actionEl.dataset.id);
+            break;
+          case 'admin-delete':
+            deleteVocabFromAdmin(actionEl.dataset.id);
+            break;
+        }
+      });
+
+      document.body.addEventListener('input', (e) => {
+        if (e.target.id === 'searchInput') {
+          renderKamus();
+        } else if (e.target.id === 'adminSearchInput') {
+          renderAdminList();
+        }
+      });
+
+      document.body.addEventListener('change', (e) => {
+        if (e.target.id === 'fcCategorySelect' || e.target.id === 'fcFilterSelect') {
+          initFlashcardDeck();
+        } else if (e.target.id === 'matchCategorySelect') {
+          startMatchGame();
+        } else if (e.target.id === 'buildCategorySelect') {
+          nextBuildQuestion();
+        } else if (e.target.id === 'importJsonFileInput') {
+          handleImportJSONFile(e);
+        }
+      });
+
+      document.getElementById('vocabForm')?.addEventListener('submit', handleSaveVocabForm);
+      document.getElementById('adminPinInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') verifyAdminPin();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (appSettings.activeTab === 'flashcard' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          flipFlashcard();
+        }
+      });
+    }
+
+    function refreshAllViews() {
+      try { populateCategoryDropdowns(); } catch (err) { console.error(err); }
+      try { updateGlobalProgressUI(); } catch (err) { console.error(err); }
+      try { renderCategoryPills(); } catch (err) { console.error(err); }
+      try { updateStatusPillsUI(); } catch (err) { console.error(err); }
+      try { renderKamus(); } catch (err) { console.error(err); }
+    }
+
+    function bootstrapApp() {
+      // 1. Bind seluruh event listener UI terlebih dahulu
+      bindEvents();
+
+      // 2. Muat data lokal dan terapkan tema & kecepatan suara
+      try { loadLocalState(); } catch (err) { console.error(err); }
+      try { applyTheme(); } catch (err) { console.error(err); }
+
+      const savedRate = [0.7, 1.0, 1.2].includes(Number(appSettings.speechRate)) ? Number(appSettings.speechRate) : 1.0;
+      appSettings.speechRate = savedRate;
+      const rateLabel = document.getElementById('speechRateLabel');
+      if (rateLabel) rateLabel.textContent = `${savedRate.toFixed(1)}x`;
+
+      // 3. Render seluruh tampilan awal secara terisolasi
+      try { selectQuizDir('hanzi-to-id'); } catch (err) { console.error(err); }
+      refreshAllViews();
+      try { switchTab(appSettings.activeTab || 'kamus'); } catch (err) { console.error(err); }
+
+      // 4. Hubungkan Firebase Firestore secara aman jika dikonfigurasi
+      try { initCloudSync(); } catch (err) { console.error(err); }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
