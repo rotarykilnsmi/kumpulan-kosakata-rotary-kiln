@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kamus & Latihan Mandarin — Rotary Kiln (回转窑现场技术词汇)</title>
 
+  <!-- PWA Meta Tags & Dynamic Manifest / Icons -->
+  <meta name="theme-color" content="#06b6d4" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mandarin Kiln" />
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" />
+  <link id="pwa-favicon" rel="icon" type="image/png" />
+
   <!-- Google Fonts: Inter & Noto Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,43 +166,49 @@
           🔊 <span id="speechRateLabel">1.0x</span>
         </button>
 
+        <button id="btnPwaInstallHeader" data-action="pwa-install-trigger" title="Pasang Aplikasi ke Layar Utama (PWA)"
+          class="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-cyan-500/15 hover:bg-cyan-500 text-cyan-700 dark:text-cyan-300 hover:text-slate-950 border border-cyan-400/50 flex items-center gap-1 transition active:scale-95">
+          <span>📲</span>
+          <span class="hidden sm:inline">Install</span>
+        </button>
+
         <button id="btnThemeToggle" data-action="toggle-theme" title="Ganti Tema Gelap/Terang"
           class="p-1.5 sm:p-2 rounded-xl bg-cyan-50 dark:bg-[#132640] hover:bg-cyan-500/20 text-slate-700 dark:text-amber-300 border border-cyan-200 dark:border-[#1e3a5f] text-xs sm:text-sm transition">
           <span id="themeIcon">☀️</span>
         </button>
 
-        <button id="btnAdminOpen" data-action="open-admin-gate" title="Mode Admin"
-          class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-sm flex items-center gap-1 transition">
-          <span>🔒</span>
-          <span class="hidden sm:inline">Admin</span>
+  <!-- HEADER UTAMA -->
+  </header>
+
+  <!-- BANNER INSTALASI PWA (OTOMATIS SEMBUNYI JIKA SUDAH TERPASANG / STANDALONE) -->
+  <div id="pwaInstallBanner" class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-gradient-to-r from-[#0d1b2e] via-cyan-950/90 to-[#0d1b2e] border border-cyan-400/50 rounded-2xl p-3 sm:px-4 sm:py-3 shadow-lg cyan-glow flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-cyan-400 text-slate-950 font-black flex items-center justify-center text-base shrink-0 hanzi-font shadow">
+          窑
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-white truncate">
+            Pasang Aplikasi Mandarin Kiln (PWA)
+          </div>
+          <div class="text-[11px] text-cyan-300/90 truncate">
+            Akses 1-klik dari layar utama HP & buka cepat di lapangan
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnPwaInstallBanner" data-action="pwa-install-trigger"
+          class="px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs shadow-md transition active:scale-95">
+          Pasang Aplikasi (PWA)
+        </button>
+        <button data-action="pwa-dismiss-banner" title="Tutup banner"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 text-xs font-bold transition">
+          ✕
         </button>
       </div>
     </div>
-
-    <!-- Progress Bar Hafalan Global -->
-    <div class="w-full h-1 bg-cyan-100 dark:bg-slate-800">
-      <div id="globalProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
-    </div>
-
-    <!-- Navigasi Tab Desktop -->
-    <nav id="desktopNav" class="hidden md:flex max-w-6xl mx-auto px-6 pt-2 gap-2">
-      <button data-action="switch-tab" data-tab="kamus" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
-        <span>📖</span> Kamus & Lapangan
-      </button>
-      <button data-action="switch-tab" data-tab="flashcard" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
-        <span>🗂️</span> Flashcard
-      </button>
-      <button data-action="switch-tab" data-tab="kuis" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
-        <span>⚡</span> Kuis Cepat
-      </button>
-      <button data-action="switch-tab" data-tab="pasangkan" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
-        <span>🧩</span> Cocokkan
-      </button>
-      <button data-action="switch-tab" data-tab="susun" class="nav-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-b-2 transition flex items-center gap-2">
-        <span>🧱</span> Susun
-      </button>
-    </nav>
-  </header>
+  </div>
 
   <!-- KONTEN UTAMA -->
   <main id="appMain" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4">
@@ -769,8 +785,11 @@
 
         <!-- Export / Import & Reset Data Lokal -->
         <div class="bg-cyan-50/60 dark:bg-[#132640]/70 p-4 rounded-2xl border border-cyan-200 dark:border-[#1e3a5f] space-y-2.5">
-          <h3 class="font-extrabold text-sm">📦 Backup & Pemulihan Data</h3>
+          <h3 class="font-extrabold text-sm">📦 Backup, PWA Offline & Pemulihan Data</h3>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="pwa-download-sw" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold shadow-sm">
+              ⚙️ Download sw.js (PWA Offline)
+            </button>
             <button type="button" data-action="admin-export-json" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
               📥 Export JSON
             </button>
@@ -787,6 +806,51 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PANDUAN INSTALASI PWA (MULTI-PLATFORM GUIDE)        -->
+  <!-- ========================================================= -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-[#07111f]/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0d1b2e] border-2 border-cyan-400/60 rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl cyan-glow">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 to-cyan-600 text-slate-950 font-black text-xl flex items-center justify-center hanzi-font shadow-md shrink-0">
+            窑
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">Pasang Aplikasi (PWA)</h3>
+            <p id="pwaPlatformBadge" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">
+              Tambahkan ke Layar Utama Perangkat
+            </p>
+          </div>
+        </div>
+        <button data-action="pwa-close-modal" class="p-2 rounded-xl bg-slate-200 dark:bg-[#132640] text-xs font-bold">✕</button>
+      </div>
+
+      <div id="pwaGuideSteps" class="bg-cyan-50/70 dark:bg-[#132640] border border-cyan-200 dark:border-[#1e3a5f] rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+        <!-- Diisi otomatis sesuai deteksi perangkat -->
+      </div>
+
+      <div class="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-3.5 space-y-2">
+        <div class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">
+          💡 Hosting di GitHub Pages / Netlify?
+        </div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          Unduh file <code class="px-1 py-0.5 rounded bg-black/20 font-mono">sw.js</code> di bawah dan letakkan satu folder dengan <code class="px-1 py-0.5 rounded bg-black/20 font-mono">index.html</code> agar tombol Install 1-klik & mode Offline penuh aktif otomatis.
+        </p>
+        <button type="button" data-action="pwa-download-sw"
+          class="w-full py-2.5 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition">
+          <span>⬇️</span>
+          <span>Download sw.js (Service Worker Offline)</span>
+        </button>
+      </div>
+
+      <button type="button" data-action="pwa-close-modal"
+        class="w-full py-2.5 rounded-xl bg-slate-200 dark:bg-[#132640] hover:bg-cyan-500/20 font-bold text-xs transition">
+        Mengerti
+      </button>
     </div>
   </div>
 
@@ -1081,6 +1145,10 @@
     // Firebase Firestore Compat State
     let firestoreDb = null;
     let firestoreUnsubscribe = null;
+
+    // PWA Install & Service Worker State
+    let deferredPwaPrompt = null;
+    const LS_PWA_DISMISSED_KEY = 'rk_pwa_banner_dismissed_v1';
 
     // =========================================================================
     // 2. HELPER KEAMANAN HTML, PENCARIAN & TOAST
@@ -2765,6 +2833,306 @@
       showToast('📥 Backup JSON berhasil diunduh!', 'success');
     }
 
+    // =========================================================================
+    // 11B. PROGRESSIVE WEB APP (PWA) MANIFEST, CANVAS ICONS, SW & INSTALL UI
+    // =========================================================================
+    function generatePwaIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const radius = Math.round(size * 0.22);
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.clip();
+
+      // Latar gradien biru cyan industrial
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#22d3ee');
+      grad.addColorStop(0.55, '#06b6d4');
+      grad.addColorStop(1, '#0e7490');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Cincin kilau rotary kiln halus di latar belakang
+      ctx.strokeStyle = 'rgba(7, 17, 31, 0.16)';
+      ctx.lineWidth = Math.max(4, Math.round(size * 0.045));
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Karakter Hanzi 窑 di tengah
+      ctx.fillStyle = '#07111f';
+      ctx.font = `900 ${Math.round(size * 0.54)}px "Noto Sans SC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('窑', size * 0.5, size * 0.53);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function isAppRunningStandalone() {
+      try {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updatePwaInstallVisibility() {
+      const headerBtn = document.getElementById('btnPwaInstallHeader');
+      const bannerEl = document.getElementById('pwaInstallBanner');
+      const standalone = isAppRunningStandalone();
+
+      if (standalone) {
+        if (headerBtn) headerBtn.classList.add('hidden');
+        if (bannerEl) bannerEl.classList.add('hidden');
+        return;
+      }
+
+      if (headerBtn) headerBtn.classList.remove('hidden');
+
+      let dismissed = false;
+      try {
+        dismissed = sessionStorage.getItem(LS_PWA_DISMISSED_KEY) === '1';
+      } catch (e) {}
+
+      if (bannerEl) {
+        bannerEl.classList.toggle('hidden', dismissed);
+      }
+    }
+
+    function dismissPwaBanner() {
+      try {
+        sessionStorage.setItem(LS_PWA_DISMISSED_KEY, '1');
+      } catch (e) {}
+      const bannerEl = document.getElementById('pwaInstallBanner');
+      if (bannerEl) bannerEl.classList.add('hidden');
+    }
+
+    function setupDynamicPwaManifestAndIcons() {
+      try {
+        const icon192 = generatePwaIconDataUrl(192);
+        const icon512 = generatePwaIconDataUrl(512);
+
+        const appleIconLink = document.getElementById('pwa-apple-icon');
+        if (appleIconLink && icon192) appleIconLink.href = icon192;
+
+        const faviconLink = document.getElementById('pwa-favicon');
+        if (faviconLink && icon192) faviconLink.href = icon192;
+
+        const currentHref = window.location.href.split('#')[0];
+        const isHttp = currentHref.startsWith('http://') || currentHref.startsWith('https://');
+        const startUrl = isHttp ? currentHref : './';
+
+        const manifestObj = {
+          name: 'Mandarin Kiln — Kosakata Rotary Kiln',
+          short_name: 'Mandarin Kiln',
+          description: 'Kamus & Latihan Kosakata Teknis Mandarin Area Rotary Kiln (回转窑现场技术词汇)',
+          start_url: startUrl,
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          theme_color: '#06b6d4',
+          background_color: '#07111f',
+          icons: [
+            {
+              src: icon192,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: icon512,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], {
+          type: 'application/manifest+json'
+        });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {}
+    }
+
+    async function registerOptionalServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (!window.location.protocol.startsWith('http')) return;
+
+      try {
+        const res = await fetch('./sw.js', { method: 'HEAD', cache: 'no-store' });
+        if (res && res.ok) {
+          await navigator.serviceWorker.register('./sw.js');
+        }
+      } catch (e) {
+        // Abaikan secara senyap jika sw.js belum diunggah ke server
+      }
+    }
+
+    function openPwaGuideModal() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const isAndroid = /Android/i.test(ua);
+      const isWebView = /wv\)|WebView|Instagram|FBAN|FBAV|Line/i.test(ua) || window.self !== window.top;
+
+      const badgeEl = document.getElementById('pwaPlatformBadge');
+      const stepsEl = document.getElementById('pwaGuideSteps');
+      if (!stepsEl) return;
+
+      if (isIOS) {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk iPhone / iPad (Safari)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Buka halaman ini di <strong>Safari</strong>, lalu ketuk ikon <strong>Share (⬆️)</strong> di bilah bawah layar.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Gulir ke bawah dan pilih <strong>"Add to Home Screen" (Tambahkan ke Layar Utama)</strong>, lalu ketuk <strong>Add</strong>.</p>
+          </div>
+        `;
+      } else if (isAndroid && !isWebView) {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk HP Android (Google Chrome)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Ketuk tombol menu <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Pilih <strong>"Install app" (Pasang aplikasi)</strong> atau <strong>"Add to Home screen"</strong> untuk memasang ikon <strong>Mandarin Kiln</strong>.</p>
+          </div>
+        `;
+      } else if (isWebView) {
+        if (badgeEl) badgeEl.textContent = 'Buka di Browser Utama (Chrome / Safari)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Kamu sedang membuka halaman ini di dalam pratinjau/aplikasi. Buka link website di <strong>Google Chrome</strong> atau <strong>Safari</strong>.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Setelah terbuka di Chrome/Safari, tekan tombol <strong>"Pasang Aplikasi (PWA)"</strong> atau menu browser <strong>Install App / Add to Home Screen</strong>.</p>
+          </div>
+        `;
+      } else {
+        if (badgeEl) badgeEl.textContent = 'Panduan untuk Laptop / PC (Chrome / Edge)';
+        stepsEl.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">1</span>
+            <p>Klik ikon <strong>Install (⊕ / 🖥️)</strong> di sisi kanan bilah alamat (URL bar) browser Chrome atau Edge.</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">2</span>
+            <p>Atau buka menu <strong>(⋮) → Cast, save, and share → Install page as app</strong>.</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('pwa-modal')?.classList.remove('hidden');
+    }
+
+    function closePwaGuideModal() {
+      document.getElementById('pwa-modal')?.classList.add('hidden');
+    }
+
+    async function handlePwaInstallClick() {
+      if (deferredPwaPrompt) {
+        try {
+          deferredPwaPrompt.prompt();
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('📲 Aplikasi Mandarin Kiln sedang dipasang!', 'success');
+            deferredPwaPrompt = null;
+            updatePwaInstallVisibility();
+            return;
+          }
+        } catch (e) {}
+      }
+      openPwaGuideModal();
+    }
+
+    function downloadServiceWorkerFile() {
+      const swCode = `// Service Worker PWA — Mandarin Kiln (回转窑现场技术词汇)
+const CACHE_NAME = 'mandarin-kiln-pwa-v1';
+const CORE_ASSETS = ['./', './index.html'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = event.request.url;
+  if (url.includes('translate_tts') || url.includes('dictvoice') || url.includes('gettts') || url.includes('firestore.googleapis.com')) {
+    return;
+  }
+  event.respondWith(
+    fetch(event.request)
+      .then((networkRes) => {
+        if (networkRes && networkRes.status === 200) {
+          const clone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+        }
+        return networkRes;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+  );
+});
+`;
+      triggerDownload(swCode, 'sw.js', 'application/javascript;charset=utf-8;');
+      showToast('⚙️ File sw.js diunduh! Simpan satu folder dengan index.html', 'success');
+    }
+
+    function initPwaFeatures() {
+      setupDynamicPwaManifestAndIcons();
+      updatePwaInstallVisibility();
+      registerOptionalServiceWorker();
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        updatePwaInstallVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPwaPrompt = null;
+        updatePwaInstallVisibility();
+        closePwaGuideModal();
+        showToast('✅ Mandarin Kiln berhasil dipasang ke layar utama!', 'success');
+      });
+    }
+
     function handleImportJSONFile(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2821,6 +3189,18 @@
           // Header & Navigasi
           case 'toggle-rate':
             toggleSpeechRate();
+            break;
+          case 'pwa-install-trigger':
+            handlePwaInstallClick();
+            break;
+          case 'pwa-dismiss-banner':
+            dismissPwaBanner();
+            break;
+          case 'pwa-close-modal':
+            closePwaGuideModal();
+            break;
+          case 'pwa-download-sw':
+            downloadServiceWorkerFile();
             break;
           case 'toggle-theme':
             toggleTheme();
@@ -3063,6 +3443,9 @@
 
       // 4. Hubungkan Firebase Firestore secara aman jika dikonfigurasi
       try { initCloudSync(); } catch (err) { console.error(err); }
+
+      // 5. Inisialisasi Manifest Dinamis, Ikon PWA & Service Worker
+      try { initPwaFeatures(); } catch (err) { console.error(err); }
     }
 
     if (document.readyState === 'loading') {
